@@ -274,7 +274,7 @@ function RoomLoader() {
 	static DataIsInitialized = function(_room) {
 		__RoomLoaderCatchNonRoom(__messagePrefix, "DataIsInitialized", _room, $"check whether data is initialized for");
 		
-		return (__data.__Get(_room) != undefined);
+		return struct_exists(__data.__pool, room_get_name(_room));
 	};
 	
 	/// Returns the width of the given room.
