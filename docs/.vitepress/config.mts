@@ -171,7 +171,7 @@ export default defineConfig({
         },
         link: 'https://glebtsereteli.itch.io/gmroomloader',
       },
-      { icon: 'discord', link: 'https://discord.gg/gamemakerkitchen' },
+      { icon: 'discord', link: 'https://discord.gg/8krYCqr' },
       { icon: 'twitter', link: 'https://x.com/glebtsereteli' }, 
       { icon: 'bluesky', link: 'https://bsky.app/profile/glebtsereteli.bsky.social' }, 
     ],

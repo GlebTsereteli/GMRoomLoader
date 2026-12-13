@@ -16,6 +16,6 @@ For a more complete picture of what GMRoomLoader can do, check out the [Demo Pro
 
 ## Need Help?
 
-If you have questions or need help implementing GMRoomLoader into your game, visit the dedicated support channel on the [GameMaker Kitchen](https://discord.gg/gamemakerkitchen) Discord server.
+If you have questions or need help implementing GMRoomLoader into your game, visit the dedicated support channel on the [GameMaker Kitchen](https://discord.gg/8krYCqr) Discord server.
 
 See the [Contact & Support](https://glebtsereteli.github.io/GMRoomLoader/pages/others/contactSupport#contact-support) section of the documentation for more information.

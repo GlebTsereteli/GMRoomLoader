@@ -4,7 +4,7 @@
 
 Need help with GMRoomLoader?
 
-Drop a message in the `#gleb___gmroomloader` channel on the [GameMaker Kitchen](https://discord.gg/gamemakerkitchen) Discord server, start a topic on the [itch.io board](https://glebtsereteli.itch.io/gmroomloader/community), or open a :New Issue: with the `help` label.
+Drop a message in the `#gleb___gmroomloader` channel on the [GameMaker Kitchen](https://discord.gg/8krYCqr) Discord server, start a topic on the [itch.io board](https://glebtsereteli.itch.io/gmroomloader/community), or open a :New Issue: with the `help` label.
 
 ### Before Asking
 
@@ -14,7 +14,7 @@ Please read the relevant documentation pages first, and check the [FAQ](/pages/h
 
 My support is limited to questions directly related to GMRoomLoader. When it comes to procedural generation or other level layout setups, I'm happy to discuss general ideas, but not implementation specifics.
 
-For help with those topics, feel free to use the `#help` channels on the [GameMaker](https://discord.com/invite/gamemaker) Discord server, the `#questions` channel on the [GameMaker Kitchen](https://discord.gg/gamemakerkitchen) Discord server, the [r/GameMaker](https://www.reddit.com/r/gamemaker/) subreddit, or the GameMaker [Community Forums](https://forum.gamemaker.io/).
+For help with those topics, feel free to use the `#help` channels on the [GameMaker](https://discord.com/invite/gamemaker) Discord server, the `#questions` channel on the [GameMaker Kitchen](https://discord.gg/8krYCqr) Discord server, the [r/GameMaker](https://www.reddit.com/r/gamemaker/) subreddit, or the GameMaker [Community Forums](https://forum.gamemaker.io/).
 
 ### Personal Help
 
