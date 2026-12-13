@@ -236,6 +236,9 @@ export default defineConfig({
         'RoomLoader': '/pages/api/roomLoader/overview',
         'Origin': '/pages/api/roomLoader/origin',
         'Payload': '/pages/api/payload/overview',
+        'Depth': '/pages/api/payload/depth',
+        'Depth Shifting': '/pages/api/payload/depth',
+        'Depth Offset': '/pages/api/payload/depth',
         'Flags': '/pages/api/roomLoader/assetTypeFiltering',
         'Debug View': '/pages/api/debugView/debugView',
 

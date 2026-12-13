@@ -11,6 +11,7 @@ function __RoomLoaderDebugViewLoadMode(_name) constructor {
 /// @ignore
 function __RoomLoaderDebugViewLoadModeRoom() : __RoomLoaderDebugViewLoadMode("Room") constructor {
 	static __InitDbg = function() {
+		dbg_text_input(ref_create(self, "__depthOffset"), "Depth Offset", "r");
 		__InitDbgOrigin();
 		__InitDbgScale();
 		__InitDbgAngle();
@@ -49,7 +50,13 @@ function __RoomLoaderDebugViewLoadModeRoom() : __RoomLoaderDebugViewLoadMode("Ro
 		.Load(__room, __posMode.__GetX(), __posMode.__GetY());
 		
 		RoomLoader.LayerWhitelistReset().LayerBlacklistReset();
-		
+
+		if (__depthOffset != 0) {
+			array_foreach(_payload.GetLayers(), function(_layer) {
+				layer_depth(_layer, layer_get_depth(_layer) + __depthOffset);
+			});
+		}
+
 		array_push(__loadedPayloads, _payload);
 	};
 }

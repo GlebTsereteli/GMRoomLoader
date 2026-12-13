@@ -36,13 +36,13 @@ Loads all layers and elements of the given room at the given coordinates, with o
 Empty layers (with no elements on them) are skipped by default. This can be changed via the [ROOMLOADER_LOAD_EMPTY_LAYERS](/pages/api/config#roomloader-load-empty-layers) config macro.
 
 ::: tip
-Need to adjust layer depths after loading? See the [Payload/Depth](/pages/api/payload/depth) section.
+Need to adjust layer depths after loading? See the :Payload: :Depth: section.
 :::
 
 ---
 
 #### Payload
-* If [ROOMLOADER_DELIVER_PAYLOAD](/pages/api/config/#roomloader-deliver-payload) is `true`, returns a :Payload: instance that tracks the IDs of all loaded layers and elements. The Payload can be used to [adjust layer depths](/pages/api/payload/depth), [retrieve element IDs](/pages/api/payload/getters), and [clean up loaded contents](/pages/api/payload/cleanup).
+* If [ROOMLOADER_DELIVER_PAYLOAD](/pages/api/config/#roomloader-deliver-payload) is `true`, returns a :Payload: instance that tracks the IDs of all loaded layers and elements. The Payload can be used for :Depth Shifting:, [retrieving element IDs](/pages/api/payload/getters), and [cleaning up loaded contents](/pages/api/payload/cleanup).
 * Otherwise returns :Undefined:.
 
 ---

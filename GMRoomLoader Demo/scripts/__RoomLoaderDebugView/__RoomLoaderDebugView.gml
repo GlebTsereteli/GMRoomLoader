@@ -40,9 +40,10 @@ function __RoomLoaderDebugView() constructor {
 		return _mode.__name;
 	});
 	static __posMode = __posModes[0];
-	static __posLoadMode = __posMode;
+	static __prevPosMode = __posMode;
 	
 	static __depth = 0;
+	static __depthOffset = 0;
 	static __sourceLayerName = "Tiles";
 	static __targetLayerName = "Tiles";
 	static __xOrigin = 0;

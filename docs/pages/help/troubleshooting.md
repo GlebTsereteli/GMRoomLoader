@@ -26,7 +26,7 @@ This works, but it's the most tedious option. When working at scale, you'll have
 
 Layer depths are adjustable and you're never stuck with the depths from the loaded room.
 
-Use the :Payload: methods for [depth shifting](/pages/api/payload/depth) to move all loaded layers in front of or behind a target layer or depth.
+Use the :Payload: methods for :Depth Shifting: to move all loaded layers in front of or behind a target layer or depth.
 
 ### Merge Layers
 

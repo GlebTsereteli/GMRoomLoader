@@ -31,7 +31,7 @@ The **Load Mode** dropdown lets you choose what to load: :Full Rooms:, :Instance
 
 ![](debugViewLoadModes.gif)
 
-* **Room** loads :Full Rooms:, with controls for :Origin:, :Scaling:, :Rotation:, :Flags: for :Asset Type Filtering: and *Layer Whitelist* & *Blacklist* for :Layer Name Filtering:.
+* **Room** loads :Full Rooms:, with controls for :Depth Offset:, :Origin:, :Scaling:, :Rotation:, :Flags: for :Asset Type Filtering: and *Layer Whitelist* & *Blacklist* for :Layer Name Filtering:.
 * **Instances** loads :Instances:, with controls for *Depth*, :Origin:, :Scaling:, :Rotation:.
 * **Tilemap** loads :Tilemaps:, with controls for *Source Layer Name*, *Target Layer Name* (must exist in the current room), :Origin:, :Mirroring:, :Flipping:, and :Rotation:.
 
