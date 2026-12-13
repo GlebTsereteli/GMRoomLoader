@@ -3,7 +3,7 @@
 #region Info
 
 #macro __ROOMLOADER_VERSION "v3.2.0" // major.minor.patch
-#macro __ROOMLOADER_DATE "2026.08.24" // year.month.day
+#macro __ROOMLOADER_DATE "2026.12.21" // year.month.day
 #macro __ROOMLOADER_NAME "GMRoomLoader"
 
 #endregion
@@ -13,6 +13,8 @@
 #macro __ROOMLOADER_TRANSFORM_ANGLE (_angle + (__angle * sign(_xScale * _yScale)))
 
 #macro __ROOMLOADER_HAS_FLAG (__flag & _flags)
+
+#macro __ROOMLOADER_IN_YYC code_is_compiled()
 
 #endregion
 #region Layers

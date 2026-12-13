@@ -266,7 +266,7 @@ var _height = RoomLoader.DataGetHeight(rmLevelDungeon); // [!code highlight]
 
 > `RoomLoader.DataGetLayerNames(room)` ➜ :Array: of :String:
 
-Returns an array of layer names from the given room, in the order defined in the room editor. Can be safely operated on with array functions since the internal data is not touched.
+Returns an array of layer names from the given room, in the order defined in the room editor. Can be safely changed since the internal data is not touched.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -292,7 +292,7 @@ RoomLoader.LayerWhitelistReset();
 
 > `RoomLoader.DataGetInstances(room, [object], [layerName])` ➜ :Array: of :Struct:
 
-Returns an array of instance data structs from the given room. See the format listed [below](#struct-format).
+Returns an array of instance data structs from the given room. See the format listed [below](#struct-format). The returned data is safe to modify unless :ROOMLOADER_CLONE_DATA: is set to `false`.
 
 You can narrow the results with the optional `[object]` and `[layerName]` arguments. Provide `[object]` to return data only for instances of the given object, `[layerName]` to return data only for instances on the given layer, or both together to combine the two filters.
 
@@ -330,7 +330,7 @@ var _oreData = RoomLoader.DataGetInstances(rmMine, objOre, "Resources"); // [!co
 
 > `RoomLoader.DataGetInstance(room, id)` ➜ :Struct:
 
-Returns an instance data struct for the given room instance inside the given room. See the format listed [below](#struct-format).
+Returns an instance data struct for the given room instance inside the given room. See the format listed [below](#struct-format). The returned data is safe to modify unless :ROOMLOADER_CLONE_DATA: is set to `false`.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -372,7 +372,7 @@ Any variables adjusted through the [Variable Definitions](https://manual.gamemak
 Returns a `{tileset, width, height, tiles}` data struct for the tilemap from the given layer in the given room.
 
 The `tiles` array is laid out in `x, y, tileData` data sets for each tile: `[x, y, tileData, x, y, tileData, ...]`,
-where `x` and `y` are tile coordinates in tilemap space and `tileData` is the tile data used in [tilemap functions](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Rooms/Tile_Map_Layers/Tile_Map_Layers.htm).
+where `x` and `y` are tile coordinates in tilemap space and `tileData` is the tile data used in [tilemap functions](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Asset_Management/Rooms/Tile_Map_Layers/Tile_Map_Layers.htm). The `tiles` array is safe to modify unless :ROOMLOADER_CLONE_DATA: is set to `false`.
 
 ::: details ℹ️ WHY THIS FORMAT? {closed}
 * Why not a 2d array? Tilemap loading is optimized by removing empty 0 tiles from internal data, and there's no need to track empty cells in the resulting array used for creating tilemaps.

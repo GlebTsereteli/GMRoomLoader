@@ -56,16 +56,17 @@ function RoomLoader() {
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainitprefix
 	static DataInitPrefix = function(_prefix) {
 		/*@ignore*/ static _methodName = "DataInitPrefix";
-		/*@ignore*/ static _closure = { __prefix: undefined };
-		/*@ignore*/ static _Filter = method(_closure, function(_room) {
-			var _name = room_get_name(_room);
-			return string_starts_with(_name, __prefix);
-		});
 		
 		__RoomLoaderCatchString(__messagePrefix, _methodName, _prefix);
 		
-		_closure.__prefix = _prefix;
-		var _rooms = array_filter(__allRooms, _Filter);
+		var _allRooms = __allRooms;
+		var _rooms = undefined;
+		with ({_prefix}) {
+			_rooms = array_filter(_allRooms, function(_room) {
+				var _name = room_get_name(_room);
+				return string_starts_with(_name, _prefix);
+			});
+		}
 		
 		var _n = array_length(_rooms);
 		if (_n == 0) {
@@ -117,15 +118,21 @@ function RoomLoader() {
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainitall
 	static DataInitAll = function(_blacklist = []) {
 		/*@ignore*/ static _methodName = "DataInitAll";
-		/*@ignore*/ static _closure = {};
-		/*@ignore*/ static _Filter = method(_closure, function(_room) {
-			return not array_contains(__blacklist, _room);
-		});
 		
 		__RoomLoaderCatchArray(__messagePrefix, _methodName, _blacklist);
 		
-		_closure.__blacklist = _blacklist;
-		var _rooms = (array_length(_blacklist) > 0) ? array_filter(__allRooms, _Filter) : variable_clone(__allRooms);
+		var _rooms = undefined;
+		if (array_length(_blacklist) > 0) {
+			var _allRooms = __allRooms;
+			with ({_blacklist}) {
+				_rooms = array_filter(_allRooms, function(_room) {
+					return not array_contains(_blacklist, _room);
+				});
+			}
+		}
+		else {
+			_rooms = variable_clone(__allRooms);
+		}
 		
 		var _i = 0; repeat (array_length(_rooms)) {
 			__data.__Add(_rooms[_i], _methodName);
@@ -300,7 +307,7 @@ function RoomLoader() {
 		return _data.__height;
 	};
 	
-	/// Returns an array of layer names from the given room, in the order defined in the room editor.
+	/// Returns an array of layer names from the given room, in the order defined in the room editor. Can be safely changed since the internal data is not touched.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get an array of layer names from.
 	/// 
@@ -319,6 +326,7 @@ function RoomLoader() {
 	
 	/// Returns an array of instance data structs.
 	/// See format specifics in the docs: https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#struct-format
+	/// The returned data is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
 	/// 
 	/// You can narrow the results with the optional [object] and [layerName] arguments.
 	/// Provide [object] to return data only for instances of the given object, [layerName] to return data only for instances on the given layer,
@@ -333,10 +341,6 @@ function RoomLoader() {
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetinstances
 	static DataGetInstances = function(_room, _obj = undefined, _layerName = undefined) {
 		/*@ignore*/ static _methodName = "DataGetInstances";
-		/*@ignore*/ static _closure = {};
-		/*@ignore*/ static _Filter = method(_closure, function(_inst) {
-			return (_inst.object == __object);
-		});
 		
 		var _data = __GetData(_room, _methodName, "get instances data from");
 		var _pool = _data.__instancesPool;
@@ -353,15 +357,19 @@ function RoomLoader() {
 		}
 		
 		if (_obj != undefined) {
-			_closure.__object = _obj;
-			return array_filter(_pool, _Filter);
+			with ({_obj}) {
+				_pool = array_filter(_pool, function(_inst) {
+					return (_inst.object == _obj);
+				});
+			}
 		}
 		
-		return variable_clone(_pool);
+		return (ROOMLOADER_CLONE_DATA ? variable_clone(_pool) : _pool);
 	};
 	
 	/// Returns an instance data struct for the given room instance inside the given room.
 	/// See format specifics in the docs: https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#struct-format
+	/// The returned data is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get instance data from.
 	/// @param {Id.Instance} id The room ID of the instance to get data for.
@@ -371,22 +379,26 @@ function RoomLoader() {
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetinstance
 	static DataGetInstance = function(_room, _id) {
 		/*@ignore*/ static _methodName = "DataGetInstance";
-		/*@ignore*/ static _closure = {};
-		/*@ignore*/ static _Find = method(_closure, function(_inst) {
-			return (_inst.id == __id);
-		});
 		
 		var _data = __GetData(_room, _methodName, "get instance data from");
 		var _pool = _data.__instancesPool;
-		_closure.__id = _id;
-		var _index = array_find_index(_pool, _Find);
+		var _index = -1;
+		with ({_id}) {
+			_index = array_find_index(_pool, function(_inst) {
+				return (_inst.id == _id);
+			});
+		}
 		
-		return ((_index > -1) ? _pool[_index] : undefined);
+		if (_index == -1) return undefined;
+		
+		var _instanceData = _pool[_index];
+		return (ROOMLOADER_CLONE_DATA ? variable_clone(_instanceData) : _instanceData);
 	};
 	
 	/// Returns a `{tileset, width, height, tiles}` data struct for the tilemap from the given layer in the given room.
 	/// The `tiles` array is laid out in `x, y, tileData` data sets for each tile: `[x, y, tileData, x, y, tileData, ...]`,
 	/// where `x` and `y` are tile coordinates in tilemap space and `tileData` is the tile data used in tilemap functions.
+	/// The `tiles` array is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get tilemap data from.
 	/// @param {String} layerName The Tile layer name to get tilemap data from.
@@ -1288,10 +1300,6 @@ function RoomLoader() {
 		var _match = ((__layerWhitelist.__check(_name)) and (not __layerBlacklist.__check(_name)));
 		return (not _match);
 	};
-	
-	if (ROOMLOADER_DEBUG_VIEW_ENABLED) {
-		__debugView.__RefreshView();
-	}
 	
 	#endregion
 }

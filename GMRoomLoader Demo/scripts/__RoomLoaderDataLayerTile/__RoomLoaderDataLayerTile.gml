@@ -25,7 +25,7 @@ function __RoomLoaderDataLayerTile(_layerData, _elementsData) : __RoomLoaderData
 		
 		var _tilesData = __tilemapData.tiles;
 		
-		if (code_is_compiled()) {
+		if (__ROOMLOADER_IN_YYC) {
 			__temp = array_create(array_length(_tilesData) * __ROOMLOADER_TILE_STEP);
 			__count = 0;
 			
@@ -209,6 +209,18 @@ function __RoomLoaderDataLayerTile(_layerData, _elementsData) : __RoomLoaderData
 	};
 	
 	static __GetData = function() {
-		return {tileset, width, height, tiles};
+		var _tiles = tiles;
+
+		if (ROOMLOADER_CLONE_DATA) {
+			var _length = array_length(tiles);
+			_tiles = array_create(_length);
+			array_copy(_tiles, 0, tiles, 0, _length);
+		}
+
+		return {
+			tileset,
+			width, height,
+			tiles: _tiles,
+		};
 	};
 }

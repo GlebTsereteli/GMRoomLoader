@@ -1,7 +1,8 @@
 {
-  "$GMNotes":"v1",
+  "$GMNotes":"v2",
   "%Name":"README",
   "name":"README",
+  "openedOnFirstLoad":true,
   "parent":{
     "name":"GMRoomLoader Demo",
     "path":"GMRoomLoader Demo.yyp",

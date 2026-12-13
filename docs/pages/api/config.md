@@ -18,6 +18,20 @@ If you've customized any of these configs and are updating to a new version of G
 Whether to show debug messages in Output (`true`) or not (`false`).
 
 ---
+### `ROOMLOADER_CLONE_DATA`
+> Default: `true`.
+
+Whether :Data Getters: return copies of the internal room data (`true`) or direct references to it (`false`). Affects :RoomLoader.DataGetInstances():, :RoomLoader.DataGetInstance(): and the `tiles` array returned by :RoomLoader.DataGetTilemap():.
+
+* If `true`: returned data is safe to modify. Changes won't affect future :Loading:, :Screenshotting: or :Data Getters: calls.
+* If `false`: no copies are made, which is faster and allocates less memory. Modifying returned data modifies the internal data, affecting all future :Loading:, :Screenshotting: and :Data Getters: calls for that room.
+
+::: warning
+Only set this to `false` if you know what you're doing and need extra performance in extreme scenarios, e.g. calling :Data Getters: in bulk on large rooms. Make sure to never modify the returned data.
+:::
+
+## Loading
+
 ### `ROOMLOADER_DEFAULT_XORIGIN`
 > Default: `0`.
 
@@ -76,8 +90,7 @@ For example, when room switching automatically destroys all instances, layers an
 
 Whether to create empty layers when loading (`true`) or skip them (`false`).
 
-## Elements
-
+---
 ### `ROOMLOADER_PARTICLES_UPDATE_STEPS`
 > Default: `0`.
 

@@ -70,7 +70,7 @@ function __RoomLoaderLayerFilter(_name, _positive) constructor {
 		__RoomLoaderLogMethod(__messagePrefix, _methodName, $"{__name} is reset");
 	};
 	static __Get = function() {
-		return __layerNames;
+		return variable_clone(__layerNames);
 	};
 	static __GetIndex = function(_layerName) {
 		 return array_get_index(__layerNames, _layerName);

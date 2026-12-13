@@ -246,6 +246,9 @@ export default defineConfig({
         
         'Data': '/pages/api/roomLoader/data',
         'Data Getters': '/pages/api/roomLoader/data#status-getters',
+        'RoomLoader.DataGetInstances()': '/pages/api/roomLoader/data#datagetinstances',
+        'RoomLoader.DataGetInstance()': '/pages/api/roomLoader/data#datagetinstance',
+        'RoomLoader.DataGetTilemap()': '/pages/api/roomLoader/data#datagettilemap',
         'Initialization': '/pages/api/roomLoader/data#initialization',
         'Loading': '/pages/api/roomLoader/loading',
         'Screenshotting': '/pages/api/roomLoader/screenshotting',
@@ -267,6 +270,7 @@ export default defineConfig({
         'Tilemaps': '/pages/api/roomLoader/loading#loadtilemap',
 
         'ROOMLOADER_ENABLE_DEBUG': '/pages/api/config#roomloader-enable-debug',
+        'ROOMLOADER_CLONE_DATA': '/pages/api/config#roomloader-clone-data',
         'ROOMLOADER_DEFAULT_XORIGIN': '/pages/api/config#roomloader-default-xorigin',
         'ROOMLOADER_DEFAULT_YORIGIN': '/pages/api/config#roomloader-default-yorigin',
         'ROOMLOADER_DEFAULT_FLAGS': '/pages/api/config#roomloader-default-flags',

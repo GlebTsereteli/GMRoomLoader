@@ -165,14 +165,14 @@ function RoomLoaderPayload(_room) constructor {
 	/// @self RoomLoaderPayload
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstances
 	static GetInstances = function(_obj = undefined) {
-		static _closure = {};
-		static _Filter = method(_closure, function(_inst) {
-			return (_inst.object_index == __object);
-		});
-		
-		_closure.__object = _obj;
-		
-		return (is_undefined(_obj) ? __instances.__ids : array_filter(__instances.__ids, _Filter));
+		if (is_undefined(_obj)) return __instances.__ids;
+
+		var _ids = __instances.__ids;
+		with ({_obj}) {
+			return array_filter(_ids, function(_inst) {
+				return (_inst.object_index == _obj);
+			});
+		}
 	};
 	
 	/// Detaches instances from the payload and stops tracking them. This allows instance cleanup to be handled separately from the rest of the payload.
