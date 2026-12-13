@@ -114,7 +114,7 @@ if (keyboard_check_pressed(ord("2"))) {
   </video>
 </div>
 
-> ℹ️ Download the [GMRoomLoader First Setup.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.1.1.First.Setup.yyz) example project to see this in action.
+> ℹ️ Download the [GMRoomLoader First Setup.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.2.0.First.Setup.yyz) example project to see this in action.
 
 ## Something Not Working?
 If you loaded a room in your own project but <u>**can't see it**</u>, or the screen <u>**turns black**</u>, check the [Troubleshooting](/pages/help/troubleshooting) page. Both issues are super common and really quick to fix.

@@ -4,7 +4,7 @@
 
 As mentioned in the [First Setup](/pages/home/gettingStarted/gettingStarted/#first-setup) section of [Getting Started](/pages/home/gettingStarted/gettingStarted), this is a simple project demonstrating how to load a room centered at the mouse coordinates when pressing 1 and unload it when pressing 2.
 
-> ℹ️ Download the [GMRoomLoader First Setup.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.1.1.First.Setup.yyz) example project.
+> ℹ️ Download the [GMRoomLoader First Setup.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.2.0.First.Setup.yyz) example project.
 
 <div style="width: 100%; max-width: 100%;">
   <video style="width: 100%; height: auto;" controls>
@@ -48,7 +48,7 @@ As mentioned in the [First Setup](/pages/home/gettingStarted/gettingStarted/#fir
 
 GMRoomLoader comes with a demo project showcasing all core features of the library. The demo includes a DBG ImGui control panel with demo cycling and custom controls for each example.
 
-> ℹ️ Try it live on [itch.io](https://glebtsereteli.itch.io/gmroomloader) or download the [GMRoomLoader Demo.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.1.1.Demo.yyz) project.
+> ℹ️ Try it live on [itch.io](https://glebtsereteli.itch.io/gmroomloader) or download the [GMRoomLoader Demo.yyz](https://github.com/glebtsereteli/GMRoomLoader/releases/latest/download/GMRoomLoader.v3.2.0.Demo.yyz) project.
 
 ---
 ### General
