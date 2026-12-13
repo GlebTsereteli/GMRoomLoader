@@ -54,7 +54,10 @@ function __RoomLoaderDataLayerTile(_layerData, _elementsData) : __RoomLoaderData
 		__ROOMLOADER_TILEMAP_ADD_TO_PAYLOAD;
 	};
 	static __OnLoadTransformed = function(_layer, _x, _y, _xScale, _yScale, _angle, _sin, _cos, _xOrigin, _yOrigin, _flags) {
-		if ((abs(_xScale) != 1) or (abs(_yScale) != 1)) return;
+		if ((abs(_xScale) != 1) or (abs(_yScale) != 1) or ((_angle mod 90) != 0)) {
+			__RoomLoaderLogMethod(RoomLoader.__messagePrefix, "Load", $"Skipped tile layer \"{__layerData.name}\". Scale must be 1 or -1 and angle must be a multiple of 90");
+			return;
+		}
 		
 		var _hostTilemap = layer_tilemap_get_id(_layer);
 		var _tilemap = __CreateTilemapTransformed(_layer, _x, _y, _xScale, _yScale, _angle, _xOrigin, _yOrigin);

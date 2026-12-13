@@ -12,7 +12,10 @@ function __RoomLoaderDataLayerBackground(_layerData, _bgData) : __RoomLoaderData
 		}
 	};
 	static __OnLoadTransformed = function(_layer, _x, _y, _xScale, _yScale, _angle) {
-		if (_angle != 0) return;
+		if (_angle != 0) {
+			__RoomLoaderLogMethod(RoomLoader.__messagePrefix, "Load", $"Skipped background layer \"{__layerData.name}\". Angle must be 0");
+			return;
+		}
 		
 		with (__bgData) {
 			__ROOMLOADER_BG_LOAD;

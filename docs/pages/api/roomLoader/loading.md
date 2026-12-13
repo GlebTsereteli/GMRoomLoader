@@ -222,11 +222,11 @@ loadedEnemies = RoomLoader.Angle(objPlayer.angle - 90).LoadInstances(_room, _x, 
 ---
 ### `.LoadTilemap()`
 
-> `RoomLoader.LoadTilemap(room, x, y, sourceLayerName, [targetLayer], [xOrigin], [yOrigin], [mirror], [flip], [angle], [tileset])` ➜ :Id.Tilemap:
+> `RoomLoader.LoadTilemap(room, x, y, sourceLayerName, [targetLayer], [xOrigin], [yOrigin], [mirror], [flip], [angle], [tileset])` ➜ :Id.Tilemap: or :Undefined:
 
 Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional :Origin:, with optional :Mirroring:, :Flipping:, :Rotation: and :Tileset:.
 
-Angle is wrapped around 360° and snapped to a 90° increment.
+Angle must be a multiple of 90°. Otherwise nothing is loaded and the method returns :Undefined:.
 
 ::: info CUSTOM TILESETS
 The optional `[tileset]` parameter can be especially useful for loading:

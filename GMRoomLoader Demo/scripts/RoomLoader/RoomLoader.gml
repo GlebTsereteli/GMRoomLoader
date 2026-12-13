@@ -540,8 +540,8 @@ function RoomLoader() {
 		return _instances;
 	};
 	
-	/// Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional origin, with optional mirroring, flipping, rotation and tileset. Angle is wrapped around `360` degrees and snapped to a `90`-degree increment.
-	/// Returns the loaded tilemap ID. If the tilemap is merged, returns the existing tilemap's ID.
+	/// Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional origin, with optional mirroring, flipping, rotation and tileset. Angle must be a multiple of `90` degrees, otherwise nothing is loaded.
+	/// Returns the loaded tilemap ID, or `undefined` if nothing was loaded. If the tilemap is merged, returns the existing tilemap's ID.
 	///
 	/// @param {Asset.GMRoom} room The room to load a tilemap from.
 	/// @param {Real} x The x coordinate to load the tilemap at.
@@ -555,7 +555,7 @@ function RoomLoader() {
 	/// @param {Real} angle The angle to load the tilemap at. [Default: `State.Angle` if set, or `0`]
 	/// @param {Asset.GMTileset} tileset The tileset to use for the tilemap. [Default: `State.Tileset` if set, or source]
 	/// 
-	/// @returns {Id.Tilemap}
+	/// @returns {Id.Tilemap,Undefined}
 	/// @self RoomLoader
 	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#loadtilemap
 	static LoadTilemap = function(_room, _x, _y, _sourceLayerName, _targetLayer = _sourceLayerName, _xOrigin = __xOrigin, _yOrigin = __yOrigin, _mirror = (__xScale < 0), _flip = (__yScale < 0), _angle = __angle, _tileset = __tileset) {
@@ -571,6 +571,11 @@ function RoomLoader() {
 		
 		if (_tilemapData == undefined) {
 			__RoomLoaderErrorMethod(__messagePrefix, _methodName, $"Source layer \"{_sourceLayerName}\" doesn't exist in the \"{room_get_name(_room)}\" room");
+		}
+		if ((_angle mod 90) != 0) {
+			__RoomLoaderLogMethod(__messagePrefix, _methodName, $"Could not load tilemap. Angle must be a multiple of 90, got {_angle}");
+			__ResetState();
+			return undefined;
 		}
 		
 		__ROOMLOADER_BENCH_START;

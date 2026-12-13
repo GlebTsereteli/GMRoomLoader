@@ -112,7 +112,9 @@ function __RoomLoaderDebugView() constructor {
 			__loadedInstances = [];
 			
 			array_foreach(__loadedTilemaps, function(_tilemap) {
-				layer_tilemap_destroy(_tilemap);
+				if (_tilemap != undefined) {
+					layer_tilemap_destroy(_tilemap);
+				}
 			});
 			__loadedTilemaps = [];
 		},, _buttonSize);
