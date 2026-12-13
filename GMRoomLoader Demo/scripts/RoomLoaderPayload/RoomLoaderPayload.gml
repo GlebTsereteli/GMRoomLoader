@@ -170,7 +170,7 @@ function RoomLoaderPayload(_room) constructor {
 		var _ids = __instances.__ids;
 		with ({_obj}) {
 			return array_filter(_ids, function(_inst) {
-				return (_inst.object_index == _obj);
+				return (instance_exists(_inst) and (_inst.object_index == _obj));
 			});
 		}
 	};
