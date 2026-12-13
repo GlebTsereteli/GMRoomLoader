@@ -116,10 +116,10 @@ function RoomLoaderPayload(_room) constructor {
 		var _hhCos = __obb.__hh * __obb.__cos;
 		
 		__polygon = [
-			_cx - _hwCos + _hhSin, _cy + _hwSin + _hhCos, // TL
-			_cx + _hwCos + _hhSin, _cy - _hwSin + _hhCos, // TR
-			_cx + _hwCos - _hhSin, _cy - _hwSin - _hhCos, // BR
-			_cx - _hwCos - _hhSin, _cy + _hwSin - _hhCos, // BL
+			_cx - _hwCos - _hhSin, _cy + _hwSin - _hhCos, // TL
+			_cx + _hwCos - _hhSin, _cy - _hwSin - _hhCos, // TR
+			_cx + _hwCos + _hhSin, _cy - _hwSin + _hhCos, // BR
+			_cx - _hwCos + _hhSin, _cy + _hwSin + _hhCos, // BL
 		];
 		
 		return __polygon;
