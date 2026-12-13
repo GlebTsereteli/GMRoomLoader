@@ -168,6 +168,10 @@ array_foreach(_instances, function(_inst) {
 
 Returns the ID of the created Tilemap from the given layer name, or :Undefined: if not found.
 
+::: info MERGED TILEMAPS
+When :ROOMLOADER_MERGE_TILEMAPS: is enabled, merged tilemaps are not tracked by :Payload:.
+:::
+
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `layerName` | :String: | The Tile layer name to search for |

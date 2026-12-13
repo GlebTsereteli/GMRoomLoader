@@ -541,8 +541,8 @@ function RoomLoader() {
 	};
 	
 	/// Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional origin, with optional mirroring, flipping, rotation and tileset. Angle is wrapped around `360` degrees and snapped to a `90`-degree increment.
-	/// Returns the loaded tilemap ID.
-	/// 
+	/// Returns the loaded tilemap ID. If the tilemap is merged, returns the existing tilemap's ID.
+	///
 	/// @param {Asset.GMRoom} room The room to load a tilemap from.
 	/// @param {Real} x The x coordinate to load the tilemap at.
 	/// @param {Real} y The y coordinate to load the tilemap at.

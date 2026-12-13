@@ -49,12 +49,14 @@ function __RoomLoaderDataLayerTile(_layerData, _elementsData) : __RoomLoaderData
 		delete __tilemapData;
 	};
 	static __OnLoad = function(_layer, _xOffset, _yOffset) {
+		var _hostTilemap = layer_tilemap_get_id(_layer);
 		var _tilemap = __CreateTilemap(_layer, _xOffset, _yOffset);
 		__ROOMLOADER_TILEMAP_ADD_TO_PAYLOAD;
 	};
 	static __OnLoadTransformed = function(_layer, _x, _y, _xScale, _yScale, _angle, _sin, _cos, _xOrigin, _yOrigin, _flags) {
 		if ((abs(_xScale) != 1) or (abs(_yScale) != 1)) return;
 		
+		var _hostTilemap = layer_tilemap_get_id(_layer);
 		var _tilemap = __CreateTilemapTransformed(_layer, _x, _y, _xScale, _yScale, _angle, _xOrigin, _yOrigin);
 		__ROOMLOADER_TILEMAP_ADD_TO_PAYLOAD;
 	};

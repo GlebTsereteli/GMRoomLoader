@@ -45,7 +45,9 @@
 // • This triggers if an existing tilemap is present on a layer with the same name as the loaded layer.
 // • Merging is only possible if both tilemaps use the same tileset.
 // • When Loading full rooms via RoomLoader.Load(), ROOMLOADER_MERGE_LAYERS must be set to true for this to work.
+// • No new tilemap is created. Loaded tiles are written into the existing tilemap.
 // • The existing tilemap will be repositioned and resized to fit the loaded tilemap.
+// • Merged tilemaps are not tracked by Payload and will not be destroyed during Cleanup().
 #macro ROOMLOADER_MERGE_TILEMAPS false
 
 // If true, RoomLoader.Load() returns a RoomLoaderPayload instance containing the IDs of all loaded layers and their elements.

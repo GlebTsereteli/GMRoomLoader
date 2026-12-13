@@ -91,7 +91,7 @@ _preCreate.image_angle = _anglePrev;
 #macro __ROOMLOADER_TILE_STEP 3 // x, y, data
 
 #macro __ROOMLOADER_TILEMAP_ADD_TO_PAYLOAD \
-if ((ROOMLOADER_DELIVER_PAYLOAD) and (_tilemap != undefined)) { \
+if ((ROOMLOADER_DELIVER_PAYLOAD) and (_tilemap != undefined) and (_tilemap != _hostTilemap)) { \
 	RoomLoader.__payload.__tilemaps.__Add(_tilemap, __layerData.name); \
 }
 

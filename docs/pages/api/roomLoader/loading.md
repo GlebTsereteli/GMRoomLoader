@@ -237,6 +237,8 @@ When using such tileset groups/pairs, make sure that tiles on all tilesets are p
 :::
 ::: info MERGING
 If :ROOMLOADER_MERGE_TILEMAPS: is `true`, GMRoomLoader will attempt to merge loaded and existing tilemaps. See the config macro page for details.
+
+If the tilemap is merged, no new tilemap is created and this method returns the existing tilemap's ID.
 :::
 ::: details ℹ️ TOP AND/OR LEFT MERGING PERFORMANCE {closed}
 When merging a tilemap positioned above (north) or to the left (west) of an existing tilemap, GMRoomLoader must reposition and resize the existing tilemap. This involves shifting all tiles to preserve their visual placement, which requires iterating through the tilemap and moving every non-zero tile.

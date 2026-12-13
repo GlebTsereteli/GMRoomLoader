@@ -6,8 +6,10 @@ Cleanup, also known as "unloading" or "destroying" a room, is typically used whe
 
 For example, if you're doing chunking by dynamically loading and unloading parts of a level as the player approaches, or regenerating a procedural layout and need to clean up the previous one before loading a new one.
 
-::: info MERGED LAYERS
+::: info MERGED LAYERS AND TILEMAPS
 When [ROOMLOADER_MERGE_LAYERS](/pages/api/config/#roomloader-merge-layers) is enabled, layers reused from the host room are not tracked by :Payload: and will not be destroyed during :.Cleanup():.
+
+The same applies to merged tilemaps when [ROOMLOADER_MERGE_TILEMAPS](/pages/api/config/#roomloader-merge-tilemaps) is enabled. Loaded tiles stay in host tilemaps after :.Cleanup():.
 :::
 
 ::: warning NEWLY CREATED INSTANCES
