@@ -2,7 +2,7 @@
 
 <h1 align="center">GMRoomLoader v3.2.0 </h1>
 <p align="center">
-  Runtime room loading for <a href="https://releases.gamemaker.io/release-notes/2026/0"> GameMaker LTS 2026</a>
+  Runtime room loading for <a href="https://releases.gamemaker.io/release-notes/2026/1"> GameMaker LTS 2026.1</a>
 </p>
 
 <br/>

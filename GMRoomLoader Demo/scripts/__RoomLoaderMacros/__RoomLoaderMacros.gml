@@ -3,7 +3,7 @@
 #region Info
 
 #macro __ROOMLOADER_VERSION "v3.2.0" // major.minor.patch
-#macro __ROOMLOADER_DATE "2026.12.21" // year.month.day
+#macro __ROOMLOADER_DATE "2026.12.14" // year.month.day
 #macro __ROOMLOADER_NAME "GMRoomLoader"
 
 #endregion

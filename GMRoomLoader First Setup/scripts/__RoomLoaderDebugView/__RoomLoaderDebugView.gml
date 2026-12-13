@@ -1,6 +1,7 @@
 // feather ignore all
 // Documentation: https://glebtsereteli.github.io/GMRoomLoader/pages/api/debugView/debugView
 
+/// @ignore
 function __RoomLoaderDebugView() constructor {
 	static __view = undefined;
 	static __sectionMain = undefined;
@@ -39,9 +40,10 @@ function __RoomLoaderDebugView() constructor {
 		return _mode.__name;
 	});
 	static __posMode = __posModes[0];
-	static __posLoadMode = __posMode;
+	static __prevPosMode = __posMode;
 	
 	static __depth = 0;
+	static __depthOffset = 0;
 	static __sourceLayerName = "Tiles";
 	static __targetLayerName = "Tiles";
 	static __xOrigin = 0;
@@ -111,7 +113,9 @@ function __RoomLoaderDebugView() constructor {
 			__loadedInstances = [];
 			
 			array_foreach(__loadedTilemaps, function(_tilemap) {
-				layer_tilemap_destroy(_tilemap);
+				if (_tilemap != undefined) {
+					layer_tilemap_destroy(_tilemap);
+				}
 			});
 			__loadedTilemaps = [];
 		},, _buttonSize);

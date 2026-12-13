@@ -17,7 +17,7 @@ This page contains answers to frequently asked questions about GMRoomLoader.
 | **Nintendo Switch** | 🚧 Likely | Untested |
 
 ## What versions of GameMaker does GMRoomLoader support?
-GMRoomLoader supports GameMaker version [LTS 2026.0](https://releases.gamemaker.io/release-notes/2026/0) and above.
+GMRoomLoader supports GameMaker version [LTS 2026.1](https://releases.gamemaker.io/release-notes/2026/1) and above.
 
 ## How is GMRoomLoader licensed? Can I use it in commercial projects?
 GMRoomLoader is licensed under the [MIT license](https://github.com/glebtsereteli/GMRoomLoader/blob/main/LICENSE), granting you full freedom to use it for any purpose, including commercial projects. The only requirement is to include the `GMRoomLoader License.txt` file that comes with the library package.

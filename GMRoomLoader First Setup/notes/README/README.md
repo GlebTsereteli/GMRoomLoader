@@ -1,7 +1,7 @@
 
 # Welcome
 
-Welcome to GMRoomLoader v3.1.1 First Setup!
+Welcome to GMRoomLoader v3.2.0 First Setup!
 
 This project is a part of the First Setup documentation page you can find here: https://glebtsereteli.github.io/GMRoomLoader/pages/home/gettingStarted/gettingStarted#first-setup
 
@@ -18,4 +18,4 @@ For a more complete picture of what GMRoomLoader can do, check out the [Demo Pro
 
 If you have questions or need help implementing GMRoomLoader into your game, visit the dedicated support channel on the [GameMaker Kitchen](https://discord.gg/8krYCqr) Discord server.
 
-See the [Contact & Support](https://glebtsereteli.github.io/GMRoomLoader/pages/others/contactSupport#contact-support) section of the documentation for more information.
+See the [Contact & Support](https://glebtsereteli.github.io/GMRoomLoader/pages/help/contactSupport) section of the documentation for more information.

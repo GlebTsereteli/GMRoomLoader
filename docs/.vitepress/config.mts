@@ -97,7 +97,7 @@ export default defineConfig({
               { text: 'Depth', link: '/pages/api/payload/depth' },
               { text: 'Getters', link: '/pages/api/payload/getters' },
               { text: 'Status', link: '/pages/api/payload/status' },
-              { text: 'Cleanup', link: '/pages/api/payload/cleanup' },
+              { text: 'Cleanup ⭐', link: '/pages/api/payload/cleanup' },
             ],
           },
           { text: '🏗️ Debug View', link: '/pages/api/debugView/debugView', },
@@ -154,7 +154,7 @@ export default defineConfig({
               { text: 'Depth', link: '/pages/api/payload/depth' },
               { text: 'Getters', link: '/pages/api/payload/getters' },
               { text: 'Status', link: '/pages/api/payload/status' },
-              { text: 'Cleanup', link: '/pages/api/payload/cleanup' },
+              { text: 'Cleanup ⭐', link: '/pages/api/payload/cleanup' },
             ]
           },
           { text: 'Debug View', link: '/pages/api/debugView/debugView', },

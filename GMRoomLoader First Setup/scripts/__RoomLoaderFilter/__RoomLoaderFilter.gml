@@ -54,7 +54,7 @@ function __RoomLoaderLayerFilter(_name, _positive) constructor {
 	static __Set = function(_layerNames) {
 		var _methodName = __methodNames.__set;
 		
-		__layerNames = _layerNames;
+		__layerNames = variable_clone(_layerNames);
 		__check = (__IsEmpty() ? __CheckEmpty : __CheckActive);
 		
 		return __RoomLoaderLogMethod(__messagePrefix, _methodName, $"Set {__name} to: {_layerNames}");
@@ -70,7 +70,7 @@ function __RoomLoaderLayerFilter(_name, _positive) constructor {
 		__RoomLoaderLogMethod(__messagePrefix, _methodName, $"{__name} is reset");
 	};
 	static __Get = function() {
-		return __layerNames;
+		return variable_clone(__layerNames);
 	};
 	static __GetIndex = function(_layerName) {
 		 return array_get_index(__layerNames, _layerName);

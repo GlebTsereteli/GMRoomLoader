@@ -1,5 +1,5 @@
 
-# GMRoomLoader v3.2.0 (2026.12.21) Info
+# GMRoomLoader v3.2.0 (2026.12.14) Info
 
 ## General
 

@@ -6,6 +6,21 @@
 // Whether to show debug messages in Output (true) or not (false).
 #macro ROOMLOADER_ENABLE_DEBUG true
 
+// Whether Data Getters return copies of the internal room data (true) or direct references to it (false).
+// Affects RoomLoader.DataGetInstances(), RoomLoader.DataGetInstance() and the tiles array returned by RoomLoader.DataGetTilemap().
+//
+// If true: returned data is safe to modify. Changes won't affect future Loading, Screenshotting or Data Getters calls.
+//
+// If false: no copies are made, which is faster and allocates less memory. Modifying returned data modifies
+// the internal data, affecting all future Loading, Screenshotting and Data Getters calls for that room.
+//
+// WARNING: Only set this to false if you know what you're doing and need extra performance in extreme scenarios,
+// e.g. calling Data Getters in bulk on large rooms. Make sure to never modify the returned data.
+#macro ROOMLOADER_CLONE_DATA true
+
+#endregion
+#region Loading
+
 // Default X origin used in Loading and Screenshotting.
 // Origins range from 0 to 1: 0 is left, 0.5 is center, 1 is right.
 #macro ROOMLOADER_DEFAULT_XORIGIN 0
@@ -30,7 +45,9 @@
 // • This triggers if an existing tilemap is present on a layer with the same name as the loaded layer.
 // • Merging is only possible if both tilemaps use the same tileset.
 // • When Loading full rooms via RoomLoader.Load(), ROOMLOADER_MERGE_LAYERS must be set to true for this to work.
+// • No new tilemap is created. Loaded tiles are written into the existing tilemap.
 // • The existing tilemap will be repositioned and resized to fit the loaded tilemap.
+// • Merged tilemaps are not tracked by Payload and will not be destroyed during Cleanup().
 #macro ROOMLOADER_MERGE_TILEMAPS false
 
 // If true, RoomLoader.Load() returns a RoomLoaderPayload instance containing the IDs of all loaded layers and their elements.
@@ -42,9 +59,6 @@
 
 // Whether to create empty layers when Loading (true) or skip them (false).
 #macro ROOMLOADER_LOAD_EMPTY_LAYERS false
-
-#endregion
-#region Elements
 
 // How many steps to pre-update particle systems on load so they don't appear freshly created.
 // 

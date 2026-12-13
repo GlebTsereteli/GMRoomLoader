@@ -3,6 +3,7 @@
 function __RoomLoaderDataRoom(_room) constructor {
 	__room = _room;
 	__layersPool = [];
+	__layersLut = {};
 	__instancesPool = [];
 	__instancesInitLut = {};
 	__tilemapsLut = {};
@@ -102,6 +103,7 @@ function __RoomLoaderDataRoom(_room) constructor {
 			if (_layer != undefined) {
 				_layer.__Init();
 				array_push(__layersPool, _layer);
+				__layersLut[$ _layerData.name] = _layer;
 			}
 			
 			_i++;
@@ -189,8 +191,8 @@ function __RoomLoaderDataRoom(_room) constructor {
 	static __ScreenshotSprite = function(_left01, _top01, _width01, _height01, _xOrigin01, _yOrigin01, _xScale, _yScale, _flags) {
 		__ROOMLOADER_SCREENSHOT_START;
 		
-		var _scaledWidth = __width * _xScale;
-		var _scaledHeight = __height * _yScale;
+		var _scaledWidth = __width * abs(_xScale);
+		var _scaledHeight = __height * abs(_yScale);
 		var _left = _left01 * _scaledWidth;
 		var _top = _top01 * _scaledHeight;
 		var _width = min(_scaledWidth * _width01, _scaledWidth - _left);
@@ -205,7 +207,9 @@ function __RoomLoaderDataRoom(_room) constructor {
 			_finalSurf = surface_create(_scaledWidth, _scaledHeight);
 			surface_set_target(_finalSurf); {
 				draw_clear_alpha(c_black, 0);
-				draw_surface_stretched(_rawSurf, 0, 0, _scaledWidth, _scaledHeight);
+				var _drawX = ((_xScale < 0) ? _scaledWidth : 0);
+				var _drawY = ((_yScale < 0) ? _scaledHeight : 0);
+				draw_surface_ext(_rawSurf, _drawX, _drawY, _xScale, _yScale, 0, c_white, 1);
 				surface_reset_target();
 			}
 			surface_free(_rawSurf);

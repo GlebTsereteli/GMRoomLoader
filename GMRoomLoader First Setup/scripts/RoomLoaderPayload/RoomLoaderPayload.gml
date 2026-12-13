@@ -1,21 +1,23 @@
 // feather ignore all
-// Documentation: https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview
 
-/// Returned from RoomLoader.Load(). Stores all newly created layers and elements, handles element fetching and cleanup.
-/// Only used by RoomLoader.Load() and should NOT be explicitly instantiated.
+/// Returned from [RoomLoader.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load). Stores all newly created layers and elements, handles element fetching and cleanup.
+/// Only used by full room loading and should NOT be explicitly instantiated.
 /// 
 /// @param {Asset.GMRoom} room
+/// 
 /// @returns {Struct.RoomLoaderPayload} self
+/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/overview
 function RoomLoaderPayload(_room) constructor {
 	#region Depth
 	
 	/// Shifts all layers to a depth above layerOrDepth, with an optional depth offset.
 	/// 
 	/// @param {Id.Layer, String, Real} layerOrDepth The layer or depth to shift depth above.
-	/// @param {Real} offset The depth offset [Default: -100]
+	/// @param {Real} offset The depth offset [Default: `-100`]
 	/// 
 	/// @returns {Struct.RoomLoaderPayload}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/depth#depthabove
 	static DepthAbove = function(_lod, _offset = -100) {
 		static _methodName = "DepthAbove";
 		
@@ -43,10 +45,11 @@ function RoomLoaderPayload(_room) constructor {
 	/// Shifts all layers to a depth below layerOrDepth, with an optional depth offset.
 	/// 
 	/// @param {Id.Layer, String, Real} layerOrDepth The layer or depth to shift depth below.
-	/// @param {Real} offset The depth offset [Default: +100]
+	/// @param {Real} offset The depth offset [Default: `+100`]
 	/// 
 	/// @returns {Struct.RoomLoaderPayload}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/depth#depthbelow
 	static DepthBelow = function(_lod, _offset = +100) {
 		static _methodName = "DepthBelow";
 		
@@ -74,19 +77,22 @@ function RoomLoaderPayload(_room) constructor {
 	#endregion
 	#region Getters
 	
-	/// Returns the axis-aligned bounding box of the loaded room as a struct with x1, y1 (top-left) and x2, y2 (bottom-right) coordinates.
+	/// Returns the axis-aligned bounding box of the loaded room as a struct with `x1`, `y1` (top-left) and `x2`, `y2` (bottom-right) coordinates.
+	/// Accounts for any combination of the loaded room's position, origin, scale, and rotation.
 	/// 
 	/// @returns {Struct}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getbbox
 	static GetBbox = function() {
 		return __bbox;
 	};
 	
 	/// Returns the corners of the loaded room as a flat array of coordinates in clockwise order.
-	/// Accounts for any combination of the room's position, origin, scale, and rotation.
+	/// Accounts for any combination of the loaded room's position, origin, scale, and rotation.
 	/// 
 	/// @returns {Array<Real>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getpolygon
 	static GetPolygon = function() {
 		if (__polygon != undefined) {
 			return __polygon;
@@ -110,20 +116,22 @@ function RoomLoaderPayload(_room) constructor {
 		var _hhCos = __obb.__hh * __obb.__cos;
 		
 		__polygon = [
-			_cx - _hwCos + _hhSin, _cy + _hwSin + _hhCos, // TL
-			_cx + _hwCos + _hhSin, _cy - _hwSin + _hhCos, // TR
-			_cx + _hwCos - _hhSin, _cy - _hwSin - _hhCos, // BR
-			_cx - _hwCos - _hhSin, _cy + _hwSin - _hhCos, // BL
+			_cx - _hwCos - _hhSin, _cy + _hwSin - _hhCos, // TL
+			_cx + _hwCos - _hhSin, _cy - _hwSin - _hhCos, // TR
+			_cx + _hwCos + _hhSin, _cy - _hwSin + _hhCos, // BR
+			_cx - _hwCos + _hhSin, _cy + _hwSin + _hhCos, // BL
 		];
+		
 		return __polygon;
 	};
 	
-	/// Returns the ID of the created layer matching the given name if found, or undefined if not found.
+	/// Returns the ID of the created layer matching the given name if found, or `undefined` if not found.
 	/// 
 	/// @param {String} name The layer name to search for.
 	/// 
 	/// @returns {Id.Layer,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getlayer
 	static GetLayer = function(_name) {
 		__RoomLoaderCatchString(__messagePrefix, "GetLayer", _name, "get a Layer ID from the", "name");
 		return __layers.__Get(_name);
@@ -133,52 +141,57 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Layer>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getlayers
 	static GetLayers = function() {
 		return __layers.__ids;
 	};
 	
-	/// Returns the ID of the created Instance matching the given room ID if found, or noone if not found.
+	/// Returns the ID of the created Instance matching the given room ID if found, or `noone` if not found.
 	/// 
 	/// @param {Id.Instance} roomId The room ID of the Instance to search for.
 	/// 
 	/// @returns {Id.Instance,noone}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstance
 	static GetInstance = function(_roomId) {
 		return __instances.__Get(_roomId);
 	};
 	
 	/// Returns an array of created instances, optionally filtered by object.
 	/// 
-	/// @param {Asset.GMObject} object The object to filter by. If provided, only instances of this object will be returned. [Default: undefined (no filter)]
+	/// @param {Asset.GMObject} object The object to filter by. If provided, only instances of this object will be returned. [Default: `undefined` (no filter)]
 	/// 
 	/// @returns {Array<Id.Instance>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getinstances
 	static GetInstances = function(_obj = undefined) {
-		static _closure = {};
-		static _Filter = method(_closure, function(_inst) {
-			return (_inst.object_index == __object);
-		});
-		
-		_closure.__object = _obj;
-		
-		return (is_undefined(_obj) ? __instances.__ids : array_filter(__instances.__ids, _Filter));
+		if (is_undefined(_obj)) return __instances.__ids;
+
+		var _ids = __instances.__ids;
+		with ({_obj}) {
+			return array_filter(_ids, function(_inst) {
+				return (instance_exists(_inst) and (_inst.object_index == _obj));
+			});
+		}
 	};
 	
 	/// Detaches instances from the payload and stops tracking them. This allows instance cleanup to be handled separately from the rest of the payload.
-	/// NOTE: If detached instances remain on their original layers and those layers are destroyed during .Cleanup(), the instances will still be destroyed.
+	/// NOTE: If detached instances remain on their original layers and those layers are destroyed during [.Cleanup()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/cleanup#cleanup-1), the instances will still be destroyed.
 	/// 
 	/// @returns {Array<Id.Instance>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#detachinstances
 	static DetachInstances = function() {
 		return __instances.__Detach();
 	};
 	
-	/// Returns the ID of the created Tilemap matching the given layer name if found, or undefined if not found.
+	/// Returns the ID of the created Tilemap matching the given layer name if found, or `undefined` if not found.
 	/// 
 	/// @param {String} layerName The Tile layer name to search for.
 	/// 
 	/// @returns {Id.Tilemap,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#gettilemap
 	static GetTilemap = function(_layerName) {
 		__RoomLoaderCatchString(__messagePrefix, "GetTilemap", _layerName, "get a Tilemap ID from the", "layer name");
 		return __tilemaps.__Get(_layerName);
@@ -188,16 +201,18 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Tilemap>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#gettilemaps
 	static GetTilemaps = function() {
 		return __tilemaps.__ids;
 	};
 	
-	/// Returns the ID of the created Sprite matching the given room ID if found, or undefined if not found.
+	/// Returns the ID of the created Sprite matching the given room ID if found, or `undefined` if not found.
 	/// 
 	/// @param {String} roomId The room ID of the Sprite to search for.
 	/// 
 	/// @returns {Id.Sprite,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getsprite
 	static GetSprite = function(_roomId) {
 		__RoomLoaderCatchString(__messagePrefix, "GetSprite", _roomId, "get a Sprite ID from the", "room ID");
 		return __sprites.__Get(_roomId);
@@ -207,16 +222,18 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Sprite>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getsprites
 	static GetSprites = function() {
 		return __sprites.__ids;
 	};
 	
-	/// Returns the ID of the created Sequence matching the given room ID if found, or undefined if not found.
+	/// Returns the ID of the created Sequence matching the given room ID if found, or `undefined` if not found.
 	/// 
 	/// @param {String} roomId The room ID of the Sequence to search for.
 	/// 
 	/// @returns {Id.Sequence,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getsequence
 	static GetSequence = function(_roomId) {
 		__RoomLoaderCatchString(__messagePrefix, "GetSequence", _roomId, "get a Sequence ID from the", "room ID");
 		return __sequences.__Get(_roomId);
@@ -226,16 +243,18 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Sequence>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getsequences
 	static GetSequences = function() {
 		return __sequences.__ids;
 	};
 	
-	/// Returns the ID of the created Particle System matching the given room ID if found, or undefined if not found.
+	/// Returns the ID of the created Particle System matching the given room ID if found, or `undefined` if not found.
 	/// 
 	/// @param {String} roomId The room ID of the Particle System to search for.
 	/// 
 	/// @returns {Id.ParticleSystem,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getparticlesystem
 	static GetParticleSystem = function(_roomId) {
 		__RoomLoaderCatchString(__messagePrefix, "GetParticleSystem", _roomId, "get a Particle System ID from the", "room ID");
 		return __particleSystems.__Get(_roomId);
@@ -245,16 +264,18 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.ParticleSystem>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getparticlesystems
 	static GetParticleSystems = function() {
 		return __particleSystems.__ids;
 	};
 	
-	/// Returns the ID of the created Text matching the given room ID if found, or undefined if not found.
+	/// Returns the ID of the created Text matching the given room ID if found, or `undefined` if not found.
 	/// 
 	/// @param {String} roomId The room ID of the Text to search for.
 	/// 
 	/// @returns {Id.Text,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#gettext
 	static GetText = function(_roomId) {
 		__RoomLoaderCatchString(__messagePrefix, "GetText", _roomId, "get a Text ID from the", "room ID");
 		return __texts.__Get(_roomId);
@@ -264,16 +285,18 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Text>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#gettexts
 	static GetTexts = function() {
 		return __texts.__ids;
 	};
 	
-	/// Returns the ID of the created Background matching the given layer name if found, or undefined if not found.
+	/// Returns the ID of the created Background matching the given layer name if found, or `undefined` if not found.
 	/// 
 	/// @param {String} layerName The Background layer name to search for.
 	/// 
 	/// @returns {Id.Background,Undefined}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getbackground
 	static GetBackground = function(_layerName) {
 		__RoomLoaderCatchString(__messagePrefix, "GetBackground", _layerName, "get a Background ID from the", "layer name");
 		return __backgrounds.__Get(_layerName);
@@ -283,6 +306,7 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Array<Id.Background>}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/getters#getbackgrounds
 	static GetBackgrounds = function() {
 		return __backgrounds.__ids;
 	};
@@ -290,15 +314,16 @@ function RoomLoaderPayload(_room) constructor {
 	#endregion
 	#region Status
 	
-	/// Returns whether the loaded room overlaps the given camera's view (true) or not (false).
+	/// Returns whether the loaded room overlaps the given camera's view (`true`) or not (`false`).
 	/// Handles any combination of camera and loaded room positioning, scaling, and rotation.
 	/// Positive padding expands the view bounds outward, negative padding shrinks them inward.
 	/// 
-	/// @param {Id.Camera} camera The camera to check against. [Default: view_camera[0]]
-	/// @param {Real} padding The padding to apply to the view bounds. [Default: 0]
+	/// @param {Id.Camera} camera The camera to check against. [Default: `view_camera[0]`]
+	/// @param {Real} padding The padding to apply to the view bounds. [Default: `0`]
 	/// 
 	/// @returns {Bool}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/status#isinview
 	static IsInView = function(_camera = view_camera[0], _pad = 0) {
 		var _camW = camera_get_view_width(_camera);
 		var _camH = camera_get_view_height(_camera);
@@ -338,6 +363,7 @@ function RoomLoaderPayload(_room) constructor {
 	/// 
 	/// @returns {Bool}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/status#ispointinside
 	static IsPointInside = function(_px, _py) {
 		if (__obb != undefined) {
 			var _dx = _px - __obb.__centerX;
@@ -351,10 +377,11 @@ function RoomLoaderPayload(_room) constructor {
 		return point_in_rectangle(_px, _py, __bbox.x1, __bbox.y1, __bbox.x2, __bbox.y2);
 	};
 	
-	/// Returns whether the payload has been cleaned up (true) or not (false).
+	/// Returns whether the payload has been cleaned up (`true`) or not (`false`).
 	/// 
 	/// @returns {Bool}
 	/// @self RoomLoaderPayload
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/status#iscleanedup
 	static IsCleanedUp = function() {
 		return __cleanedUp;
 	};
@@ -365,9 +392,12 @@ function RoomLoaderPayload(_room) constructor {
 	/// Destroys all created layers and elements.
 	/// After calling this method, the Payload instance should be dereferenced to be picked up by the Garbage Collector.
 	/// 
+	/// @param {Bool} fireDestroyEvents Whether to fire Destroy events on cleaned up instances. [Default: `true`]
+	/// 
 	/// @returns {Struct.RoomLoaderPayload}
 	/// @self RoomLoaderPayload
-	static Cleanup = function() {
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/payload/cleanup#cleanup-1
+	static Cleanup = function(_fireDestroyEvents = true) {
 		static _methodName = "Cleanup";
 		
 		if (__cleanedUp) {
@@ -376,7 +406,7 @@ function RoomLoaderPayload(_room) constructor {
 		}
 		
 		__ROOMLOADER_BENCH_START;
-		__instances.__Destroy();
+		__instances.__Destroy(_fireDestroyEvents);
 		__tilemaps.__Destroy();
 		__sprites.__Destroy();
 		__sequences.__Destroy();
@@ -395,76 +425,24 @@ function RoomLoaderPayload(_room) constructor {
 	
 	#region __private
 	
-	static __Container = function(_OnDestroy) constructor {
-		__ids = [];
-		__roomIds = [];
-		
-		__OnDestroy = _OnDestroy;
-		
-		static __Add = function(_id, _roomId) {
-			array_push(__ids, _id);
-			array_push(__roomIds, _roomId);
-		};
-		static __Get = function(_roomId) {
-			var _index = array_get_index(__roomIds, _roomId);
-			return ((_index == -1) ? undefined : __ids[_index]);
-		};
-		static __Destroy = function() {
-			array_foreach(__ids, function(_element) {
-				__OnDestroy(_element);
-			});
-		};
-	};
-	static __Instances = function() constructor {
-		__ids = undefined;
-		__roomIds = undefined;
-		__index = 0;
-		
-		static __Init = function(_n) {
-			__ids = array_create(_n, noone);
-			__roomIds = array_create(_n, noone);
-		};
-		static __Finalize = function() {
-			if (__index != array_length(__ids)) {
-				array_resize(__ids, __index);
-				array_resize(__roomIds, __index);
-			}
-		};
-		static __Get = function(_roomId) {
-			var _index = array_get_index(__roomIds, _roomId);
-			return ((_index == -1) ? noone : __ids[_index]);
-		};
-		static __Detach = function() {
-			var _ids = __ids;
-			__ids = [];
-			__roomIds = [];
-			
-			return _ids;
-		};
-		static __Destroy = function() {
-			var _i = 0; repeat (array_length(__ids)) {
-				instance_destroy(__ids[_i]);
-				_i++;
-			}
-		};
-	};
-	static __messagePrefix = "Payload";
+	/*@ignore*/ static __messagePrefix = "Payload";
 	
-	__room = _room;
-	__bbox = undefined;
-	__obb = undefined;
-	__polygon = undefined;
+	/*@ignore*/ __room = _room;
+	/*@ignore*/ __bbox = undefined;
+	/*@ignore*/ __obb = undefined;
+	/*@ignore*/ __polygon = undefined;
 	
-	__layers = new __Container(layer_destroy);
-	__instances = new __Instances();
-	__tilemaps = new __Container(layer_tilemap_destroy);
-	__sprites = new __Container(layer_sprite_destroy);
-	__sequences = new __Container(layer_sequence_destroy);
-	__particleSystems = new __Container(part_system_destroy);
-	__texts = new __Container(layer_text_destroy);
-	__backgrounds = new __Container(layer_background_destroy);
-	__cleanedUp = false;
+	/*@ignore*/ __layers = new __RoomLoaderPayloadContainer(layer_destroy);
+	/*@ignore*/ __instances = new __RoomLoaderPayloadInstances();
+	/*@ignore*/ __tilemaps = new __RoomLoaderPayloadContainer(layer_tilemap_destroy);
+	/*@ignore*/ __sprites = new __RoomLoaderPayloadContainer(layer_sprite_destroy);
+	/*@ignore*/ __sequences = new __RoomLoaderPayloadContainer(layer_sequence_destroy);
+	/*@ignore*/ __particleSystems = new __RoomLoaderPayloadContainer(part_system_destroy);
+	/*@ignore*/ __texts = new __RoomLoaderPayloadContainer(layer_text_destroy);
+	/*@ignore*/ __backgrounds = new __RoomLoaderPayloadContainer(layer_background_destroy);
+	/*@ignore*/ __cleanedUp = false;
 	
+	/// @ignore
 	static __GetTargetDepth = function(_lod, _methodName) {
 		var _targetDepth = undefined;
 		if (is_real(_lod)) {

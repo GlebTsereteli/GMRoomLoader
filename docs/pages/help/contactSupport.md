@@ -8,7 +8,7 @@ Drop a message in the `#gleb___gmroomloader` channel on the [GameMaker Kitchen](
 
 ### Before Asking
 
-Please read the relevant documentation pages first, and check the [FAQ](/pages/help/faq) and [Troubleshooting](/pages/home/troubleshooting) pages to see if your question is already answered there.
+Please read the relevant documentation pages first, and check the [FAQ](/pages/help/faq) and [Troubleshooting](/pages/help/troubleshooting) pages to see if your question is already answered there.
 
 ### Keep It Relevant
 

@@ -18,7 +18,7 @@ For a hands-on look at GMRoomLoader in a real game scenario, check out [Pixelate
 
 ## Requirements
 
-* GameMaker version [LTS 2026](https://gamemaker.io/en/download).
+* GameMaker version [LTS 2026.1](https://releases.gamemaker.io/release-notes/2026/1).
 * Basic familiarity with GameMaker and GML, including:
     * Asset types (rooms, objects, scripts, sprites, tilemaps, etc).
     * Working with objects and events.

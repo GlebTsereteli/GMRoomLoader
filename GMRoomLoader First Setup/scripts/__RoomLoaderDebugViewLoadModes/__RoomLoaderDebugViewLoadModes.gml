@@ -1,13 +1,17 @@
 // feather ignore all
 
+/// @ignore
 function __RoomLoaderDebugViewLoadMode(_name) constructor {
 	__owner = other;
 	__name = _name;
 	
 	static __InitDbg = __RoomLoaderNoop;
 }
+
+/// @ignore
 function __RoomLoaderDebugViewLoadModeRoom() : __RoomLoaderDebugViewLoadMode("Room") constructor {
 	static __InitDbg = function() {
+		dbg_text_input(ref_create(self, "__depthOffset"), "Depth Offset", "r");
 		__InitDbgOrigin();
 		__InitDbgScale();
 		__InitDbgAngle();
@@ -46,10 +50,18 @@ function __RoomLoaderDebugViewLoadModeRoom() : __RoomLoaderDebugViewLoadMode("Ro
 		.Load(__room, __posMode.__GetX(), __posMode.__GetY());
 		
 		RoomLoader.LayerWhitelistReset().LayerBlacklistReset();
-		
+
+		if (__depthOffset != 0) {
+			array_foreach(_payload.GetLayers(), function(_layer) {
+				layer_depth(_layer, layer_get_depth(_layer) + __depthOffset);
+			});
+		}
+
 		array_push(__loadedPayloads, _payload);
 	};
 }
+
+/// @ignore
 function __RoomLoaderDebugViewLoadModeInstances() : __RoomLoaderDebugViewLoadMode("Instances") constructor {
 	static __InitDbg = function() {
 		dbg_text_input(ref_create(self, "__depth"), "Depth", "r");
@@ -65,6 +77,8 @@ function __RoomLoaderDebugViewLoadModeInstances() : __RoomLoaderDebugViewLoadMod
 		__loadedInstances = array_concat(__loadedInstances, _instances);
 	};
 }
+
+/// @ignore
 function __RoomLoaderDebugViewLoadModeTilemap() : __RoomLoaderDebugViewLoadMode("Tilemap") constructor {
 	static __InitDbg = function() {
 		dbg_text_input(ref_create(self, "__sourceLayerName"), "Source Layer Name", "s");

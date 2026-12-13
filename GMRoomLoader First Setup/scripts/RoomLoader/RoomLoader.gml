@@ -1,9 +1,11 @@
 // feather ignore all
-// Documentation: https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/overview
 
 /// Main GMRoomLoader interface. Manages room Data, Loading Full Rooms, Instances and Tilemaps, Screenshotting, State management and Layer Name Filtering.
 /// Initialized internally, no additional setup required.
 /// Call public methods using the RoomLoader.MethodName(<arguments>); syntax.
+/// 
+/// @returns {Struct.RoomLoader}
+/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/overview
 function RoomLoader() {
 	#region Data: Initialization
 	
@@ -13,8 +15,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainit
 	static DataInit = function() {
-		static _methodName = "DataInit";
+		/*@ignore*/ static _methodName = "DataInit";
 		
 		var _i = 0; repeat (argument_count) {
 			__data.__Add(argument[_i], _methodName);
@@ -30,8 +33,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainitarray
 	static DataInitArray = function(_rooms) {
-		static _methodName = "DataInitArray";
+		/*@ignore*/ static _methodName = "DataInitArray";
 		
 		__RoomLoaderCatchArray(__messagePrefix, _methodName, _rooms);
 		
@@ -49,18 +53,20 @@ function RoomLoader() {
 	/// 
 	/// @returns {Array<Asset.GMRoom>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainitprefix
 	static DataInitPrefix = function(_prefix) {
-		static _methodName = "DataInitPrefix";
-		static _closure = { prefix: undefined };
-		static _filter = method(_closure, function(_room) {
-			var _name = room_get_name(_room);
-			return string_starts_with(_name, prefix);
-		});
+		/*@ignore*/ static _methodName = "DataInitPrefix";
 		
 		__RoomLoaderCatchString(__messagePrefix, _methodName, _prefix);
 		
-		_closure.prefix = _prefix;
-		var _rooms = array_filter(__allRooms, _filter);
+		var _allRooms = __allRooms;
+		var _rooms = undefined;
+		with ({_prefix}) {
+			_rooms = array_filter(_allRooms, function(_room) {
+				var _name = room_get_name(_room);
+				return string_starts_with(_name, _prefix);
+			});
+		}
 		
 		var _n = array_length(_rooms);
 		if (_n == 0) {
@@ -82,8 +88,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Array<Asset.GMRoom>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainittag
 	static DataInitTag = function(_tag) {
-		static _methodName = "DataInitTag";
+		/*@ignore*/ static _methodName = "DataInitTag";
 		__RoomLoaderCatchString(__messagePrefix, _methodName, _tag);
 		
 		var _rooms = tag_get_asset_ids(_tag, asset_room);
@@ -108,17 +115,24 @@ function RoomLoader() {
 	/// 
 	/// @returns {Array<Asset.GMRoom>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datainitall
 	static DataInitAll = function(_blacklist = []) {
-		static _closure = {};
-		static _Filter = method(_closure, function(_room) {
-			return not array_contains(__blacklist, _room);
-		});
-		static _methodName = "DataInitAll";
+		/*@ignore*/ static _methodName = "DataInitAll";
 		
 		__RoomLoaderCatchArray(__messagePrefix, _methodName, _blacklist);
 		
-		_closure.__blacklist = _blacklist;
-		var _rooms = (array_length(_blacklist) > 0) ? array_filter(__allRooms, _Filter) : variable_clone(__allRooms);
+		var _rooms = undefined;
+		if (array_length(_blacklist) > 0) {
+			var _allRooms = __allRooms;
+			with ({_blacklist}) {
+				_rooms = array_filter(_allRooms, function(_room) {
+					return not array_contains(_blacklist, _room);
+				});
+			}
+		}
+		else {
+			_rooms = variable_clone(__allRooms);
+		}
 		
 		var _i = 0; repeat (array_length(_rooms)) {
 			__data.__Add(_rooms[_i], _methodName);
@@ -137,8 +151,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataremove
 	static DataRemove = function() {
-		static _methodName = "DataRemove";
+		/*@ignore*/ static _methodName = "DataRemove";
 		
 		var _i = 0; repeat (argument_count) {
 			__data.__Remove(argument[_i], _methodName);
@@ -154,8 +169,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataremovearray
 	static DataRemoveArray = function(_rooms) {
-		static _methodName = "DataRemoveArray";
+		/*@ignore*/ static _methodName = "DataRemoveArray";
 		
 		__RoomLoaderCatchArray(__messagePrefix, _methodName, _rooms);
 		
@@ -173,8 +189,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataremoveprefix
 	static DataRemovePrefix = function(_prefix) {
-		static _methodName = "DataRemovePrefix";
+		/*@ignore*/ static _methodName = "DataRemovePrefix";
 		
 		__RoomLoaderCatchString(__messagePrefix, _methodName, _prefix);
 		
@@ -204,8 +221,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataremovetag
 	static DataRemoveTag = function(_tag) {
-		static _methodName = "DataRemoveTag";
+		/*@ignore*/ static _methodName = "DataRemoveTag";
 		
 		__RoomLoaderCatchString(__messagePrefix, _methodName, _tag);
 		
@@ -228,8 +246,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataclear
 	static DataClear = function() {
-		static _methodName = "DataClear";
+		/*@ignore*/ static _methodName = "DataClear";
 		
 		if (struct_names_count(__data.__pool) == 0) {
 			__RoomLoaderLogMethod(__messagePrefix, _methodName, "There's no data to clear");
@@ -245,16 +264,17 @@ function RoomLoader() {
 	#endregion
 	#region Data: Status & Getters
 	
-	/// Returns whether the data for the given room is initialized (true) or not (false).
+	/// Returns whether the data for the given room is initialized (`true`) or not (`false`).
 	/// 
 	/// @param {Asset.GMRoom} room The room to check.
 	/// 
 	/// @returns {Bool}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#dataisinitialized
 	static DataIsInitialized = function(_room) {
 		__RoomLoaderCatchNonRoom(__messagePrefix, "DataIsInitialized", _room, $"check whether data is initialized for");
 		
-		return (__data.__Get(_room) != undefined);
+		return struct_exists(__data.__pool, room_get_name(_room));
 	};
 	
 	/// Returns the width of the given room.
@@ -263,8 +283,9 @@ function RoomLoader() {
 	/// 
 	/// @returns {Real}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetwidth
 	static DataGetWidth = function(_room) {
-		static _methodName = "DataGetWidth";
+		/*@ignore*/ static _methodName = "DataGetWidth";
 		
 		var _data = __GetData(_room, _methodName, "get width for");
 		
@@ -277,22 +298,24 @@ function RoomLoader() {
 	/// 
 	/// @returns {Real}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetheight
 	static DataGetHeight = function(_room) {
-		static _methodName = "DataGetHeight";
+		/*@ignore*/ static _methodName = "DataGetHeight";
 		
 		var _data = __GetData(_room, _methodName, "get height for");
 		
 		return _data.__height;
 	};
 	
-	/// Returns an array of layer names from the given room, in the order defined in the room editor.
+	/// Returns an array of layer names from the given room, in the order defined in the room editor. Can be safely changed since the internal data is not touched.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get an array of layer names from.
 	/// 
 	/// @returns {Array<String>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetlayernames
 	static DataGetLayerNames = function(_room) {
-		static _methodName = "DataGetLayerNames";
+		/*@ignore*/ static _methodName = "DataGetLayerNames";
 		
 		var _data = __GetData(_room, _methodName, "get layer names for");
 		
@@ -303,59 +326,88 @@ function RoomLoader() {
 	
 	/// Returns an array of instance data structs.
 	/// See format specifics in the docs: https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#struct-format
+	/// The returned data is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
+	/// 
+	/// You can narrow the results with the optional [object] and [layerName] arguments.
+	/// Provide [object] to return data only for instances of the given object, [layerName] to return data only for instances on the given layer,
+	/// or both together to combine the two filters.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get instances data from.
-	/// @param {Asset.GMObject} object The object to filter instances by. Only instances of the given object will be included. [Default: undefined (no filter)]
+	/// @param {Asset.GMObject} object The object to filter instances by. Only instances of the given object will be included. [Default: `undefined` (no filter)]
+	/// @param {String} layerName The layer name to filter instances by. Only instances on the given layer will be included. [Default: `undefined` (no filter)]
 	/// 
 	/// @returns {Array<Struct>}
 	/// @self RoomLoader
-	static DataGetInstances = function(_room, _obj = undefined) {
-		static _methodName = "DataGetInstances";
-		static _closure = {};
-		static _Filter = method(_closure, function(_inst) {
-			return (_inst.object == __object);
-		});
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetinstances
+	static DataGetInstances = function(_room, _obj = undefined, _layerName = undefined) {
+		/*@ignore*/ static _methodName = "DataGetInstances";
 		
 		var _data = __GetData(_room, _methodName, "get instances data from");
-		_closure.__object = _obj;
+		var _pool = _data.__instancesPool;
 		
-		return (is_undefined(_obj) ? variable_clone(_data.__instancesPool) : array_filter(_data.__instancesPool, _Filter));
+		if (_layerName != undefined) {
+			var _layer = _data.__layersLut[$ _layerName];
+			if (_layer == undefined) {
+				__RoomLoaderErrorMethod(__messagePrefix, _methodName, $"Layer \"{_layerName}\" doesn't exist");
+			}
+			if (not is_instanceof(_layer, __RoomLoaderDataLayerInstance)) {
+				__RoomLoaderErrorMethod(__messagePrefix, _methodName, $"Layer \"{_layerName}\" is not an Instance layer");
+			}
+			_pool = _layer.__instances;
+		}
+		
+		if (_obj != undefined) {
+			with ({_obj}) {
+				_pool = array_filter(_pool, function(_inst) {
+					return (_inst.object == _obj);
+				});
+			}
+		}
+		
+		return (ROOMLOADER_CLONE_DATA ? variable_clone(_pool) : _pool);
 	};
 	
 	/// Returns an instance data struct for the given room instance inside the given room.
 	/// See format specifics in the docs: https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#struct-format
+	/// The returned data is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get instance data from.
 	/// @param {Id.Instance} id The room ID of the instance to get data for.
 	/// 
 	/// @returns {Struct,Undefined}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagetinstance
 	static DataGetInstance = function(_room, _id) {
-		static _methodName = "DataGetInstance";
-		static _closure = {};
-		static _Find = method(_closure, function(_inst) {
-			return (_inst.id == __id);
-		});
+		/*@ignore*/ static _methodName = "DataGetInstance";
 		
 		var _data = __GetData(_room, _methodName, "get instance data from");
 		var _pool = _data.__instancesPool;
-		_closure.__id = _id;
-		var _index = array_find_index(_pool, _Find);
+		var _index = -1;
+		with ({_id}) {
+			_index = array_find_index(_pool, function(_inst) {
+				return (_inst.id == _id);
+			});
+		}
 		
-		return ((_index > -1) ? _pool[_index] : undefined);
+		if (_index == -1) return undefined;
+		
+		var _instanceData = _pool[_index];
+		return (ROOMLOADER_CLONE_DATA ? variable_clone(_instanceData) : _instanceData);
 	};
 	
-	/// Returns a {tileset, width, height, tiles} data struct for the tilemap from the given layer in the given room.
-	/// The 'tiles' array is laid out in 'x, y, tileData' data sets for each tile: [x, y, tileData, x, y, tileData, ...],
-	/// where 'x' and 'y' are tile coordinates in tilemap space and 'tileData' is the tile data used in tilemap functions.
+	/// Returns a `{tileset, width, height, tiles}` data struct for the tilemap from the given layer in the given room.
+	/// The `tiles` array is laid out in `x, y, tileData` data sets for each tile: `[x, y, tileData, x, y, tileData, ...]`,
+	/// where `x` and `y` are tile coordinates in tilemap space and `tileData` is the tile data used in tilemap functions.
+	/// The `tiles` array is safe to modify unless `ROOMLOADER_CLONE_DATA` is set to `false`.
 	/// 
 	/// @param {Asset.GMRoom} room The room to get tilemap data from.
 	/// @param {String} layerName The Tile layer name to get tilemap data from.
 	/// 
 	/// @returns {Struct}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/data#datagettilemap
 	static DataGetTilemap = function(_room, _layerName) {
-		static _methodName = "DataGetTilemap";
+		/*@ignore*/ static _methodName = "DataGetTilemap";
 		
 		var _data = __GetData(_room, _methodName, "get tilemap data from");
 		var _layer = _data.__tilemapsLut[$ _layerName];
@@ -372,24 +424,25 @@ function RoomLoader() {
 	#region Loading
 	
 	/// Loads all layers and elements of the given room at the given coordinates, with optional Origin, Asset Type filtering, scaling and rotation.
-	/// Returns an instance of RoomLoaderPayload if ROOMLOADER_DELIVER_PAYLOAD is true, undefined otherwise.
+	/// Returns an instance of RoomLoaderPayload if `ROOMLOADER_DELIVER_PAYLOAD` is `true`, `undefined` otherwise.
 	/// 
 	/// @param {Asset.GMRoom} room The room to load.
 	/// @param {Real} x The x coordinate to load the room at.
 	/// @param {Real} y The y coordinate to load the room at.
-	/// @param {Real} xOrigin The x origin to load the room at. [Default: State.XOrigin if set, or ROOMLOADER_DEFAULT_XORIGIN]
-	/// @param {Real} yOrigin The y origin to load the room at. [Default: State.YOrigin if set, or ROOMLOADER_DEFAULT_YORIGIN]
-	/// @param {Real} flags The flags (ROOMLOADER_FLAG_<NAME>) used to filter which asset types are loaded. [Default: State.Flags if set, or ROOMLOADER_DEFAULT_FLAGS]
-	/// @param {Real} xScale The horizontal scale to load the room at. [Default: State.XScale if set, or 1]
-	/// @param {Real} yScale The vertical scale to load the room at. [Default: State.YScale if set, or 1]
-	/// @param {Real} angle The angle to load the room at. [Default: State.Angle if set, or 0]
+	/// @param {Real} xOrigin The x origin to load the room at. [Default: `State.XOrigin` if set, or `ROOMLOADER_DEFAULT_XORIGIN`]
+	/// @param {Real} yOrigin The y origin to load the room at. [Default: `State.YOrigin` if set, or `ROOMLOADER_DEFAULT_YORIGIN`]
+	/// @param {Real} flags The flags (`ROOMLOADER_FLAG_<NAME>`) used to filter which asset types are loaded. [Default: `State.Flags` if set, or `ROOMLOADER_DEFAULT_FLAGS`]
+	/// @param {Real} xScale The horizontal scale to load the room at. [Default: `State.XScale` if set, or `1`]
+	/// @param {Real} yScale The vertical scale to load the room at. [Default: `State.YScale` if set, or `1`]
+	/// @param {Real} angle The angle to load the room at. [Default: `State.Angle` if set, or `0`]
 	/// 
 	/// @returns {Struct.RoomLoaderPayload,Undefined}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load
 	static Load = function(_room, _x, _y, _xOrigin = __xOrigin, _yOrigin = __yOrigin, _flags = __flags, _xScale = __xScale, _yScale = __yScale, _angle = __angle) {
-		static _methodName = "Load";
-		static _nonRoomMessage = "load";
-		static _benchMessage = "Loaded";
+		/*@ignore*/ static _methodName = "Load";
+		/*@ignore*/ static _nonRoomMessage = "load";
+		/*@ignore*/ static _benchMessage = "Loaded";
 		
 		var _data = __GetData(_room, _methodName, _nonRoomMessage);
 		
@@ -406,24 +459,25 @@ function RoomLoader() {
 	};
 	
 	/// Loads all instances from the given room at the given coordinates, with optional Origin, scaling and rotation.
-	/// Unlike .Load(), all instances are placed onto the given layer (or depth) instead of their original room layers.
+	/// Unlike [.Load()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#load), all instances are placed onto the given layer (or depth) instead of their original room layers.
 	/// Returns an array of loaded instance IDs.
 	///
 	/// @param {Asset.GMRoom} room The room to load instances from.
 	/// @param {Real} x The x coordinate to load instances at.
 	/// @param {Real} y The y coordinate to load instances at.
 	/// @param {Id.Layer, String, Real} layerOrDepth The layer ID, layer name or depth to create instances on.
-	/// @param {Real} xOrigin The x origin to load instances at. [Default: State.XOrigin if set, or ROOMLOADER_DEFAULT_XORIGIN]
-	/// @param {Real} yOrigin The y origin to load instances at. [Default: State.YOrigin if set, or ROOMLOADER_DEFAULT_YORIGIN]
-	/// @param {Real} xScale The horizontal scale transformation applied to instance position and scale. [Default: State.XScale if set, or 1]
-	/// @param {Real} yScale The vertical scale transformation applied to instance position and scale. [Default: State.YScale if set, or 1]
-	/// @param {Real} angle The angle applied to instance position and rotation. [Default: State.Angle if set, or 0]
+	/// @param {Real} xOrigin The x origin to load instances at. [Default: `State.XOrigin` if set, or `ROOMLOADER_DEFAULT_XORIGIN`]
+	/// @param {Real} yOrigin The y origin to load instances at. [Default: `State.YOrigin` if set, or `ROOMLOADER_DEFAULT_YORIGIN`]
+	/// @param {Real} xScale The horizontal scale transformation applied to instance position and scale. [Default: `State.XScale` if set, or `1`]
+	/// @param {Real} yScale The vertical scale transformation applied to instance position and scale. [Default: `State.YScale` if set, or `1`]
+	/// @param {Real} angle The angle applied to instance position and rotation. [Default: `State.Angle` if set, or `0`]
 	/// 
 	/// @returns {Array<Id.Instance>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#loadinstances
 	static LoadInstances = function(_room, _x, _y, _layerOrDepth, _xOrigin = __xOrigin, _yOrigin = __yOrigin, _xScale = __xScale, _yScale = __yScale, _angle = __angle) {
-		static _methodName = "LoadInstances";
-		static _nonRoomMessage = "load instances from";
+		/*@ignore*/ static _methodName = "LoadInstances";
+		/*@ignore*/ static _nonRoomMessage = "load instances from";
 		
 		var _data = __GetData(_room, _methodName, _nonRoomMessage);
 		
@@ -486,26 +540,27 @@ function RoomLoader() {
 		return _instances;
 	};
 	
-	/// Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional origin, with optional mirroring, flipping, rotation and tileset. Angle is wrapped around 360 degrees and snapped to a 90-degree increment.
-	/// Returns the loaded tilemap ID.
-	/// 
+	/// Loads a tilemap from the given room and source layer at the given coordinates. The tilemap is created on the target layer at an optional origin, with optional mirroring, flipping, rotation and tileset. Angle must be a multiple of `90` degrees, otherwise nothing is loaded.
+	/// Returns the loaded tilemap ID, or `undefined` if nothing was loaded. If the tilemap is merged, returns the existing tilemap's ID.
+	///
 	/// @param {Asset.GMRoom} room The room to load a tilemap from.
 	/// @param {Real} x The x coordinate to load the tilemap at.
 	/// @param {Real} y The y coordinate to load the tilemap at.
 	/// @param {String} sourceLayerName The source layer name to load a tilemap from.
-	/// @param {Id.Layer, String} targetLayer The target layer to create the tilemap on. [Default: sourceLayerName]
-	/// @param {Real} xOrigin The x origin to load the tilemap at. [Default: State.XOrigin if set, or ROOMLOADER_DEFAULT_XORIGIN]
-	/// @param {Real} yOrigin The y origin to load the tilemap at. [Default: State.YOrigin if set, or ROOMLOADER_DEFAULT_YORIGIN]
-	/// @param {Bool} mirror? Mirror the loaded tilemap? [Default: State.XScale < 0, or false]
-	/// @param {Bool} flip? Flip the loaded tilemap? [Default: State.YScale < 0, or false]
-	/// @param {Real} angle The angle to load the tilemap at. [Default: State.Angle if set, or 0]
-	/// @param {Asset.GMTileset} tileset The tileset to use for the tilemap. [Default: State.Tileset if set, or source]
+	/// @param {Id.Layer, String} targetLayer The target layer to create the tilemap on. [Default: `sourceLayerName`]
+	/// @param {Real} xOrigin The x origin to load the tilemap at. [Default: `State.XOrigin` if set, or `ROOMLOADER_DEFAULT_XORIGIN`]
+	/// @param {Real} yOrigin The y origin to load the tilemap at. [Default: `State.YOrigin` if set, or `ROOMLOADER_DEFAULT_YORIGIN`]
+	/// @param {Bool} mirror? Mirror the loaded tilemap? [Default: `State.XScale < 0`, or `false`]
+	/// @param {Bool} flip? Flip the loaded tilemap? [Default: `State.YScale < 0`, or `false`]
+	/// @param {Real} angle The angle to load the tilemap at. [Default: `State.Angle` if set, or `0`]
+	/// @param {Asset.GMTileset} tileset The tileset to use for the tilemap. [Default: `State.Tileset` if set, or source]
 	/// 
-	/// @returns {Id.Tilemap}
+	/// @returns {Id.Tilemap,Undefined}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#loadtilemap
 	static LoadTilemap = function(_room, _x, _y, _sourceLayerName, _targetLayer = _sourceLayerName, _xOrigin = __xOrigin, _yOrigin = __yOrigin, _mirror = (__xScale < 0), _flip = (__yScale < 0), _angle = __angle, _tileset = __tileset) {
-		static _methodName = "LoadTilemap";
-		static _nonRoomMessage = "load tilemaps from";
+		/*@ignore*/ static _methodName = "LoadTilemap";
+		/*@ignore*/ static _nonRoomMessage = "load tilemaps from";
 		
 		if (not layer_exists(_targetLayer)) {
 			__RoomLoaderErrorMethod(__messagePrefix, _methodName, $"Target layer \"{_targetLayer}\" doesn't exist in the current room");
@@ -516,6 +571,11 @@ function RoomLoader() {
 		
 		if (_tilemapData == undefined) {
 			__RoomLoaderErrorMethod(__messagePrefix, _methodName, $"Source layer \"{_sourceLayerName}\" doesn't exist in the \"{room_get_name(_room)}\" room");
+		}
+		if ((_angle mod 90) != 0) {
+			__RoomLoaderLogMethod(__messagePrefix, _methodName, $"Could not load tilemap. Angle must be a multiple of 90, got {_angle}");
+			__ResetState();
+			return undefined;
 		}
 		
 		__ROOMLOADER_BENCH_START;
@@ -539,19 +599,20 @@ function RoomLoader() {
 	#region Screenshotting
 	
 	/// Takes a screenshot of the given room and returns it as a sprite. If specified, assigns the optional origin to the created sprite, filters the captured asset types by the given flags, and applies the optional scale.
-	/// The .Part() method can be used to define a (left/top/width/height) part of the room to capture.
+	/// The [.Part()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#part) method can be used to define a (left/top/width/height) part of the room to capture.
 	/// 
 	/// @param {Asset.GMRoom} room The room to take a screenshot of.
-	/// @param {Real} xOrigin The x origin of the created sprite. [Default: State.XOrigin if set, or ROOMLOADER_DEFAULT_XORIGIN]
-	/// @param {Real} yOrigin The y origin of the created sprite. [Default: State.YOrigin if set, or ROOMLOADER_DEFAULT_YORIGIN]
-	/// @param {Real} flags The flags (ROOMLOADER_FLAG_<NAME>) used to filter which asset types are captured. [Default: State.Flags if set, or ROOMLOADER_DEFAULT_FLAGS]
-	/// @param {Real} xScale The horizontal scale to create the sprite at. [Default: State.XScale if set, or 1]
-	/// @param {Real} yScale The vertical scale to create the sprite at. [Default: State.YScale if set, or 1]
+	/// @param {Real} xOrigin The x origin of the created sprite. [Default: `State.XOrigin` if set, or `ROOMLOADER_DEFAULT_XORIGIN`]
+	/// @param {Real} yOrigin The y origin of the created sprite. [Default: `State.YOrigin` if set, or `ROOMLOADER_DEFAULT_YORIGIN`]
+	/// @param {Real} flags The flags (`ROOMLOADER_FLAG_<NAME>`) used to filter which asset types are captured. [Default: `State.Flags` if set, or `ROOMLOADER_DEFAULT_FLAGS`]
+	/// @param {Real} xScale The horizontal scale to create the sprite at. [Default: `State.XScale` if set, or `1`]
+	/// @param {Real} yScale The vertical scale to create the sprite at. [Default: `State.YScale` if set, or `1`]
 	/// 
 	/// @returns {Id.Sprite}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/screenshotting#screenshotsprite
 	static ScreenshotSprite = function(_room, _xOrigin = __xOrigin, _yOrigin = __yOrigin, _flags = __flags, _xScale = __xScale, _yScale = __yScale) {
-		static _methodName = "ScreenshotSprite";
+		/*@ignore*/ static _methodName = "ScreenshotSprite";
 		
 		var _data = __GetData(_room, _methodName, "take a sprite screenshot of");
 		
@@ -564,17 +625,18 @@ function RoomLoader() {
 	};
 	
 	/// Takes a screenshot of the given room and returns it as a surface. If specified, filters the captured asset types by the given flags and scales the output surface.
-	/// The .Part() method can be used to define a (left/top/width/height) part of the room to capture.
+	/// The [.Part()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#part) method can be used to define a (left/top/width/height) part of the room to capture.
 	/// 
 	/// @param {Asset.GMRoom} room The room to take a screenshot of.
-	/// @param {Real} flags The flags (ROOMLOADER_FLAG_<NAME>) used to filter which asset types are captured. [Default: State.Flags if set, or ROOMLOADER_DEFAULT_FLAGS]
-	/// @param {Real} xScale The horizontal scale of the screenshot. [Default: State.XScale if set, or 1]
-	/// @param {Real} yScale The vertical scale of the screenshot. [Default: State.YScale if set, or 1]
+	/// @param {Real} flags The flags (`ROOMLOADER_FLAG_<NAME>`) used to filter which asset types are captured. [Default: `State.Flags` if set, or `ROOMLOADER_DEFAULT_FLAGS`]
+	/// @param {Real} xScale The horizontal scale of the screenshot. [Default: `State.XScale` if set, or `1`]
+	/// @param {Real} yScale The vertical scale of the screenshot. [Default: `State.YScale` if set, or `1`]
 	/// 
 	/// @returns {Id.Surface}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/screenshotting#screenshotsurface
 	static ScreenshotSurface = function(_room, _flags = __flags, _xScale = __xScale, _yScale = __yScale) {
-		static _methodName = "ScreenshotSurface";
+		/*@ignore*/ static _methodName = "ScreenshotSurface";
 		
 		var _data = __GetData(_room, _methodName, "take a surface screenshot of");
 		
@@ -586,19 +648,20 @@ function RoomLoader() {
 		return _surface;
 	};
 	
-	/// Takes a screenshot of the given room and returns a '{buffer, width, height}' struct, where 'buffer' is the buffer containing image data, 'width' is the width of the image and 'height' is the height of the image.
+	/// Takes a screenshot of the given room and returns a `{buffer, width, height}` struct, where `buffer` is the buffer containing image data, `width` is the width of the image and `height` is the height of the image.
 	/// If specified, filters the captured asset types by the given flags and scales the output buffer.
-	/// The .Part() method can be used to define a (left/top/width/height) part of the room to capture.
+	/// The [.Part()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#part) method can be used to define a (left/top/width/height) part of the room to capture.
 	/// 
 	/// @param {Asset.GMRoom} room The room to take a screenshot of.
-	/// @param {Real} flags The flags (ROOMLOADER_FLAG_<NAME>) used to filter which asset types are captured. [Default: State.Flags if set, or ROOMLOADER_DEFAULT_FLAGS]
-	/// @param {Real} xScale The horizontal scale of the screenshot. [Default: State.XScale if set, or 1]
-	/// @param {Real} yScale The vertical scale of the screenshot. [Default: State.YScale if set, or 1]
+	/// @param {Real} flags The flags (`ROOMLOADER_FLAG_<NAME>`) used to filter which asset types are captured. [Default: `State.Flags` if set, or `ROOMLOADER_DEFAULT_FLAGS`]
+	/// @param {Real} xScale The horizontal scale of the screenshot. [Default: `State.XScale` if set, or `1`]
+	/// @param {Real} yScale The vertical scale of the screenshot. [Default: `State.YScale` if set, or `1`]
 	/// 
 	/// @returns {Struct}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/screenshotting#screenshotbuffer
 	static ScreenshotBuffer = function(_room, _flags = __flags, _xScale = __xScale, _yScale = __yScale) {
-		static _methodName = "ScreenshotBuffer";
+		/*@ignore*/ static _methodName = "ScreenshotBuffer";
 		
 		var _data = __GetData(_room, _methodName, "take a buffer screenshot of");
 		
@@ -621,6 +684,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#xorigin
 	static XOrigin = function(_xOrigin) {
 		__xOrigin = _xOrigin;
 		
@@ -634,6 +698,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#yorigin
 	static YOrigin = function(_yOrigin) {
 		__yOrigin = _yOrigin;
 		
@@ -644,10 +709,11 @@ function RoomLoader() {
 	/// Both reset automatically right after.
 	/// 
 	/// @param {Real} xOrigin The X Origin to use in the next load/screenshot call.
-	/// @param {Real} yOrigin The Y Origin to use in the next load/screenshot call. [Default: xOrigin]
+	/// @param {Real} yOrigin The Y Origin to use in the next load/screenshot call. [Default: `xOrigin`]
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#origin-1
 	static Origin = function(_xOrigin, _yOrigin = _xOrigin) {
 		__xOrigin = _xOrigin;
 		__yOrigin = _yOrigin;
@@ -655,11 +721,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Top-Left Origin (x: 0, y: 0) to use in the next load/screenshot call.
+	/// Sets a Top-Left Origin (x: `0`, y: `0`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static TopLeft = function() {
 		__xOrigin = 0;
 		__yOrigin = 0;
@@ -667,11 +734,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Top-Center Origin (x: 0.5, y: 0) to use in the next load/screenshot call.
+	/// Sets a Top-Center Origin (x: `0.5`, y: `0`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static TopCenter = function() {
 		__xOrigin = 0.5;
 		__yOrigin = 0;
@@ -679,11 +747,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Top-Right Origin (x: 1, y: 0) to use in the next load/screenshot call.
+	/// Sets a Top-Right Origin (x: `1`, y: `0`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static TopRight = function() {
 		__xOrigin = 1;
 		__yOrigin = 0;
@@ -691,11 +760,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Middle-Left Origin (x: 0, y: 0.5) to use in the next load/screenshot call.
+	/// Sets a Middle-Left Origin (x: `0`, y: `0.5`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static MiddleLeft = function() {
 		__xOrigin = 0;
 		__yOrigin = 0.5;
@@ -703,11 +773,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Middle-Center Origin (x: 0.5, y: 0.5) to use in the next load/screenshot call.
+	/// Sets a Middle-Center Origin (x: `0.5`, y: `0.5`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static MiddleCenter = function() {
 		__xOrigin = 0.5;
 		__yOrigin = 0.5;
@@ -715,11 +786,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Middle-Right Origin (x: 1, y: 0.5) to use in the next load/screenshot call.
+	/// Sets a Middle-Right Origin (x: `1`, y: `0.5`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static MiddleRight = function() {
 		__xOrigin = 1;
 		__yOrigin = 0.5;
@@ -727,11 +799,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Bottom-Left Origin (x: 0, y: 1) to use in the next load/screenshot call.
+	/// Sets a Bottom-Left Origin (x: `0`, y: `1`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static BottomLeft = function() {
 		__xOrigin = 0;
 		__yOrigin = 1;
@@ -739,11 +812,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Bottom-Center Origin (x: 0.5, y: 1) to use in the next load/screenshot call.
+	/// Sets a Bottom-Center Origin (x: `0.5`, y: `1`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static BottomCenter = function() {
 		__xOrigin = 0.5;
 		__yOrigin = 1;
@@ -751,11 +825,12 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Sets a Bottom-Right Origin (x: 1, y: 1) to use in the next load/screenshot call.
+	/// Sets a Bottom-Right Origin (x: `1`, y: `1`) to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#presets
 	static BottomRight = function() {
 		__xOrigin = 1;
 		__yOrigin = 1;
@@ -769,10 +844,11 @@ function RoomLoader() {
 	/// Sets the Flags to use in the next load/screenshot call.
 	/// Resets automatically right after.
 	/// 
-	/// @param {Real} flags The flags (ROOMLOADER_FLAG_<NAME>) used to filter which asset types are loaded or screenshotted.
+	/// @param {Real} flags The flags (`ROOMLOADER_FLAG_<NAME>`) used to filter which asset types are loaded or screenshotted.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#flags-1
 	static Flags = function(_flags) {
 		__ResetStateFlags();
 		__flags = _flags;
@@ -780,13 +856,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Instances (ROOMLOADER_FLAG_INSTANCES) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_INSTANCES.
-	/// Further calls add ROOMLOADER_FLAG_INSTANCES to the existing State.Flags.
+	/// Adds Instances (`ROOMLOADER_FLAG_INSTANCES`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_INSTANCES`.
+	/// Further calls add `ROOMLOADER_FLAG_INSTANCES` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Instances = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_INSTANCES;
@@ -794,13 +871,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Tilemaps (ROOMLOADER_FLAG_TILEMAPS) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_TILEMAPS.
-	/// Further calls add ROOMLOADER_FLAG_TILEMAPS to the existing State.Flags.
+	/// Adds Tilemaps (`ROOMLOADER_FLAG_TILEMAPS`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_TILEMAPS`.
+	/// Further calls add `ROOMLOADER_FLAG_TILEMAPS` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Tilemaps = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_TILEMAPS;
@@ -808,13 +886,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Sprites (ROOMLOADER_FLAG_SPRITES) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_SPRITES.
-	/// Further calls add ROOMLOADER_FLAG_SPRITES to the existing State.Flags.
+	/// Adds Sprites (`ROOMLOADER_FLAG_SPRITES`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_SPRITES`.
+	/// Further calls add `ROOMLOADER_FLAG_SPRITES` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Sprites = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_SPRITES;
@@ -822,13 +901,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Sequences (ROOMLOADER_FLAG_SEQUENCES) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_SEQUENCES.
-	/// Further calls add ROOMLOADER_FLAG_SEQUENCES to the existing State.Flags.
+	/// Adds Sequences (`ROOMLOADER_FLAG_SEQUENCES`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_SEQUENCES`.
+	/// Further calls add `ROOMLOADER_FLAG_SEQUENCES` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Sequences = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_SEQUENCES;
@@ -836,13 +916,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Particle Systems (ROOMLOADER_FLAG_PARTICLES) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_PARTICLES.
-	/// Further calls add ROOMLOADER_FLAG_PARTICLES to the existing State.Flags.
+	/// Adds Particle Systems (`ROOMLOADER_FLAG_PARTICLES`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_PARTICLES`.
+	/// Further calls add `ROOMLOADER_FLAG_PARTICLES` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Particles = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_PARTICLES;
@@ -850,13 +931,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Texts (ROOMLOADER_FLAG_TEXTS) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_TEXTS.
-	/// Further calls add ROOMLOADER_FLAG_TEXTS to the existing State.Flags.
+	/// Adds Texts (`ROOMLOADER_FLAG_TEXTS`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_TEXTS`.
+	/// Further calls add `ROOMLOADER_FLAG_TEXTS` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Texts = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_TEXTS;
@@ -864,13 +946,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Backgrounds (ROOMLOADER_FLAG_BACKGROUNDS) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_BACKGROUNDS.
-	/// Further calls add ROOMLOADER_FLAG_BACKGROUNDS to the existing State.Flags.
+	/// Adds Backgrounds (`ROOMLOADER_FLAG_BACKGROUNDS`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_BACKGROUNDS`.
+	/// Further calls add `ROOMLOADER_FLAG_BACKGROUNDS` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Backgrounds = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_BACKGROUNDS;
@@ -878,13 +961,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Adds Effects (ROOMLOADER_FLAG_EFFECTS) to the Flags used in the next load/screenshot call.
-	/// First call before load/screenshot resets State.Flags to only ROOMLOADER_FLAG_EFFECTS.
-	/// Further calls add ROOMLOADER_FLAG_EFFECTS to the existing State.Flags.
+	/// Adds Effects (`ROOMLOADER_FLAG_EFFECTS`) to the Flags used in the next load/screenshot call.
+	/// First call before load/screenshot resets `State.Flags` to only `ROOMLOADER_FLAG_EFFECTS`.
+	/// Further calls add `ROOMLOADER_FLAG_EFFECTS` to the existing `State.Flags`.
 	/// Resets automatically right after.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#builder
 	static Effects = function() {
 		__ResetStateFlags();
 		__flags |= ROOMLOADER_FLAG_EFFECTS;
@@ -902,6 +986,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#xscale
 	static XScale = function(_xScale) {
 		__xScale = _xScale;
 		
@@ -915,6 +1000,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#yscale
 	static YScale = function(_yScale) {
 		__yScale = _yScale;
 		
@@ -925,10 +1011,11 @@ function RoomLoader() {
 	/// Both reset automatically right after.
 	/// 
 	/// @param {Real} xScale The horizontal scale to use in the next load/screenshot call.
-	/// @param {Real} yScale The vertical scale to use in the next load/screenshot call. [Default: xScale]
+	/// @param {Real} yScale The vertical scale to use in the next load/screenshot call. [Default: `xScale`]
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#scale
 	static Scale = function(_xScale, _yScale = _xScale) {
 		__xScale = _xScale;
 		__yScale = _yScale;
@@ -936,13 +1023,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Mirrors the next load/screenshot call by setting the XScale State to -1.
+	/// Mirrors the next load/screenshot call by setting the XScale State to `-1`.
 	/// Resets automatically right after.
 	/// 
-	/// @param {Bool} mirror? Should the next load/screenshot be mirrored? [Default: true]
+	/// @param {Bool} mirror? Should the next load/screenshot be mirrored? [Default: `true`]
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#mirror
 	static Mirror = function(_mirror = true) {
 		if (_mirror) {
 			__xScale = -1;
@@ -951,13 +1039,14 @@ function RoomLoader() {
 		return self;
 	};
 	
-	/// Flips the next load/screenshot call by setting the YScale State to -1.
+	/// Flips the next load/screenshot call by setting the YScale State to `-1`.
 	/// Resets automatically right after.
 	/// 
-	/// @param {Bool} flip? Should the next load/screenshot be flipped? [Default: true]
+	/// @param {Bool} flip? Should the next load/screenshot be flipped? [Default: `true`]
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#flip
 	static Flip = function(_flip = true) {
 		if (_flip) {
 			__yScale = -1;
@@ -973,6 +1062,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#angle
 	static Angle = function(_angle) {
 		__angle = _angle;
 		
@@ -982,13 +1072,14 @@ function RoomLoader() {
 	#endregion
 	#region State: Miscellaneous
 	
-	/// Uses the given tileset in the next .LoadTilemap() call by setting the Tileset State.
+	/// Uses the given tileset in the next [.LoadTilemap()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#loadtilemap) call by setting the Tileset State.
 	/// Resets automatically right after.
 	/// 
-	/// @param {Asset.GMTileset} tileset The tileset to use in the next .LoadTilemap() call.
+	/// @param {Asset.GMTileset} tileset The tileset to use in the next [.LoadTilemap()](https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/loading#loadtilemap) call.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#tileset
 	static Tileset = function(_tileset) {
 		__tileset = _tileset;
 		
@@ -996,15 +1087,16 @@ function RoomLoader() {
 	};
 	
 	/// Defines a subsection of the room to capture in screenshots. Not related to Loading.
-	/// Coordinates and dimensions are expressed as percentages of the full room size in 0–1 range.
+	/// Coordinates and dimensions are expressed as percentages of the full room size in `0-1` range.
 	/// 
-	/// @param {Real} left The horizontal offset (from 0 to 1) from the left edge of the room to screenshot.
-	/// @param {Real} top The vertical offset (from 0 to 1) from the top edge of the room to screenshot.
-	/// @param {Real} width The width (from 0 to 1) of the portion of the room to screenshot.
-	/// @param {Real} height The height (from 0 to 1) of the portion of the room to screenshot.
+	/// @param {Real} left The horizontal offset (from `0` to `1`) from the left edge of the room to screenshot.
+	/// @param {Real} top The vertical offset (from `0` to `1`) from the top edge of the room to screenshot.
+	/// @param {Real} width The width (from `0` to `1`) of the portion of the room to screenshot.
+	/// @param {Real} height The height (from `0` to `1`) of the portion of the room to screenshot.
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/state#part
 	static Part = function(_left, _top, _width, _height) {
 		__left = _left;
 		__top = _top;
@@ -1024,6 +1116,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerwhitelistadd
 	static LayerWhitelistAdd = function() {
 		var _i = 0; repeat (argument_count) {
 			__layerWhitelist.__Add(argument[_i]);
@@ -1039,6 +1132,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerwhitelistremove
 	static LayerWhitelistRemove = function() {
 		var _i = 0; repeat (argument_count) {
 			__layerWhitelist.__Remove(argument[_i]);
@@ -1054,6 +1148,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerwhitelistset
 	static LayerWhitelistSet = function(_layerNames) {
 		__layerWhitelist.__Set(_layerNames);
 		
@@ -1064,6 +1159,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerwhitelistreset
 	static LayerWhitelistReset = function() {
 		__layerWhitelist.__Reset();
 		
@@ -1074,6 +1170,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Array<String>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerwhitelistget
 	static LayerWhitelistGet = function() {
 		return __layerWhitelist.__Get();
 	};
@@ -1087,6 +1184,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerblacklistadd
 	static LayerBlacklistAdd = function() {
 		var _i = 0; repeat (argument_count) {
 			__layerBlacklist.__Add(argument[_i]);
@@ -1102,6 +1200,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerblacklistremove
 	static LayerBlacklistRemove = function() {
 		var _i = 0; repeat (argument_count) {
 			__layerBlacklist.__Remove(argument[_i]);
@@ -1117,6 +1216,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerblacklistset
 	static LayerBlacklistSet = function(_layerNames) {
 		__layerBlacklist.__Set(_layerNames);
 		
@@ -1127,6 +1227,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Struct.RoomLoader}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerblacklistreset
 	static LayerBlacklistReset = function() {
 		__layerBlacklist.__Reset();
 		
@@ -1137,6 +1238,7 @@ function RoomLoader() {
 	/// 
 	/// @returns {Array<String>}
 	/// @self RoomLoader
+	/// @url https://glebtsereteli.github.io/GMRoomLoader/pages/api/roomLoader/layerNameFiltering#layerblacklistget
 	static LayerBlacklistGet = function() {
 		return __layerBlacklist.__Get();
 	};
@@ -1145,29 +1247,30 @@ function RoomLoader() {
 	
 	#region __private
 	
-	static __messagePrefix = "RoomLoader";
-	static __data = new __RoomLoaderDataCore();
-	static __benchTime = undefined;
+	/*@ignore*/ static __messagePrefix = "RoomLoader";
+	/*@ignore*/ static __data = new __RoomLoaderDataCore();
+	/*@ignore*/ static __benchTime = undefined;
 	
-	static __allRooms = asset_get_ids(asset_room);
-	static __layerWhitelist = new __RoomLoaderLayerFilter("Whitelist", true);
-	static __layerBlacklist = new __RoomLoaderLayerFilter("Blacklist", false);
-	static __payload = undefined;
-	static __debugView = new __RoomLoaderDebugView();
+	/*@ignore*/ static __allRooms = asset_get_ids(asset_room);
+	/*@ignore*/ static __layerWhitelist = new __RoomLoaderLayerFilter("Whitelist", true);
+	/*@ignore*/ static __layerBlacklist = new __RoomLoaderLayerFilter("Blacklist", false);
+	/*@ignore*/ static __payload = undefined;
+	/*@ignore*/ static __debugView = new __RoomLoaderDebugView();
 	
-	static __xOrigin = ROOMLOADER_DEFAULT_XORIGIN;
-	static __yOrigin = ROOMLOADER_DEFAULT_YORIGIN;
-	static __flags = ROOMLOADER_DEFAULT_FLAGS;
-	static __flagsAreDefault = true;
-	static __xScale = 1;
-	static __yScale = 1;
-	static __angle = 0;
-	static __tileset = undefined;
-	static __left = 0;
-	static __top = 0;
-	static __width = 1;
-	static __height = 1;
+	/*@ignore*/ static __xOrigin = ROOMLOADER_DEFAULT_XORIGIN;
+	/*@ignore*/ static __yOrigin = ROOMLOADER_DEFAULT_YORIGIN;
+	/*@ignore*/ static __flags = ROOMLOADER_DEFAULT_FLAGS;
+	/*@ignore*/ static __flagsAreDefault = true;
+	/*@ignore*/ static __xScale = 1;
+	/*@ignore*/ static __yScale = 1;
+	/*@ignore*/ static __angle = 0;
+	/*@ignore*/ static __tileset = undefined;
+	/*@ignore*/ static __left = 0;
+	/*@ignore*/ static __top = 0;
+	/*@ignore*/ static __width = 1;
+	/*@ignore*/ static __height = 1;
 	
+	/// @ignore
 	static __ResetState = function() {
 		__xOrigin = ROOMLOADER_DEFAULT_XORIGIN;
 		__yOrigin = ROOMLOADER_DEFAULT_YORIGIN;
@@ -1182,6 +1285,8 @@ function RoomLoader() {
 		__width = 1;
 		__height = 1;
 	};
+	
+	/// @ignore
 	static __ResetStateFlags = function() {
 		if (__flagsAreDefault) {
 			__flags = ROOMLOADER_FLAG_NONE;
@@ -1189,18 +1294,17 @@ function RoomLoader() {
 		}
 	};
 	
+	/// @ignore
 	static __GetData = function(_room, _methodName, _nonRoomMessage) {
 		__RoomLoaderCatchNonRoom(__messagePrefix, _methodName, _room, _nonRoomMessage);
 		return __data.__Get(_room, _methodName);
 	};
+	
+	/// @ignore
 	static __LayerFailedFilters = function(_name) {
 		var _match = ((__layerWhitelist.__check(_name)) and (not __layerBlacklist.__check(_name)));
 		return (not _match);
 	};
-	
-	if (ROOMLOADER_DEBUG_VIEW_ENABLED) {
-		__debugView.__RefreshView();
-	}
 	
 	#endregion
 }

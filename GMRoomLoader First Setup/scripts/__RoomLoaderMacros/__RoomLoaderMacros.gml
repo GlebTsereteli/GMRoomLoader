@@ -2,8 +2,8 @@
 
 #region Info
 
-#macro __ROOMLOADER_VERSION "v3.1.1" // major.minor.patch
-#macro __ROOMLOADER_DATE "2026.05.28" // year.month.day
+#macro __ROOMLOADER_VERSION "v3.2.0" // major.minor.patch
+#macro __ROOMLOADER_DATE "2026.12.14" // year.month.day
 #macro __ROOMLOADER_NAME "GMRoomLoader"
 
 #endregion
@@ -13,6 +13,8 @@
 #macro __ROOMLOADER_TRANSFORM_ANGLE (_angle + (__angle * sign(_xScale * _yScale)))
 
 #macro __ROOMLOADER_HAS_FLAG (__flag & _flags)
+
+#macro __ROOMLOADER_IN_YYC code_is_compiled()
 
 #endregion
 #region Layers
@@ -89,8 +91,8 @@ _preCreate.image_angle = _anglePrev;
 #macro __ROOMLOADER_TILE_STEP 3 // x, y, data
 
 #macro __ROOMLOADER_TILEMAP_ADD_TO_PAYLOAD \
-if ((ROOMLOADER_DELIVER_PAYLOAD) and (_tilemap != undefined)) { \
-	RoomLoader.__payload.__tilemaps.__Add(_tilemap, __tilemapData.name); \
+if ((ROOMLOADER_DELIVER_PAYLOAD) and (_tilemap != undefined) and (_tilemap != _hostTilemap)) { \
+	RoomLoader.__payload.__tilemaps.__Add(_tilemap, __layerData.name); \
 }
 
 #macro __ROOMLOADER_TILEMAP_CREATE_RAW \
@@ -261,8 +263,8 @@ surface_set_target(_rawSurf); { \
 }
 
 #macro __ROOMLOADER_SCREENSHOT_FINAL_SURF \
-var _scaledW = __width * _xScale; \
-var _scaledH = __height * _yScale; \
+var _scaledW = __width * abs(_xScale); \
+var _scaledH = __height * abs(_yScale); \
 var _left = _left01 * _scaledW; \
 var _top = _top01 * _scaledH; \
 var _width = min(_width01 * _scaledW, _scaledW - _left); \
@@ -275,7 +277,9 @@ if ((_width <= 0) or (_height <= 0)) { \
 var _finalSurf = surface_create(_width, _height); \
 surface_set_target(_finalSurf); { \
 	draw_clear_alpha(c_black, 0); \
-	draw_surface_ext(_rawSurf, -_left, -_top, _xScale, _yScale, 0, c_white, 1); \
+	var _drawX = ((_xScale < 0) ? _scaledW : 0) - _left; \
+	var _drawY = ((_yScale < 0) ? _scaledH : 0) - _top; \
+	draw_surface_ext(_rawSurf, _drawX, _drawY, _xScale, _yScale, 0, c_white, 1); \
 	surface_reset_target(); \
 } \
 surface_free(_rawSurf);
